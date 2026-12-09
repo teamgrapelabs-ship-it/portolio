@@ -32,10 +32,9 @@ body{margin:0}
 <div style="flex:1;display:grid;grid-template-columns:300px minmax(0,1fr) 320px;gap:36px;padding:26px 28px 0;min-height:0">
 
 <div style="display:flex;flex-direction:column;gap:6px">
-<span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#A86A00;padding:4px 8px">OUR WORK</span>
-<span style="font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1.05;padding:4px 8px">Systems we have built for real businesses</span>
-<span style="font-size:14px;color:#6A5F7A;padding:6px 8px 14px;line-height:1.5">Every post is a real project. Tap one to jump to how it works.</span>
-<span style="font-size:12px;font-weight:700;letter-spacing:.08em;color:#9CA3AF;padding:4px 8px">BY INDUSTRY</span>
+<span style="font-size:60px;font-weight:800;letter-spacing:-.045em;line-height:1;padding:2px 8px 0">Portfolio</span>
+<span style="font-size:15px;color:#6A5F7A;padding:8px 8px 22px;line-height:1.5">16 systems we’ve built for real businesses. Tap a post to see how it works.</span>
+<span style="font-size:11.5px;font-weight:700;letter-spacing:.12em;color:#6A5F7A;padding:12px 8px 6px;border-top:1px solid #E9E3F1;margin:0 8px 0">FILTER BY INDUSTRY</span>
 <sc-for list="{{shortcuts}}" as="s" hint-placeholder-count="9"><button class="sc" onClick="{{s.pick}}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px;font-size:15px;font-weight:{{s.fw}};background:{{s.bg}};box-shadow:{{s.sh}}"><span style="width:10px;height:10px;border-radius:50%;background:{{s.c}}"></span><span style="flex:1">{{s.t}}</span><span style="font-size:12.5px;color:#6A5F7A">{{s.cnt}}</span></button></sc-for>
 </div>
 
@@ -81,7 +80,7 @@ class Component extends DCLogic {
 constructor(p){ super(p); this.state = { f: '' }; }
 renderVals() {
 const P = [
-['Babajee Garage', 'BG', 'Automobile · Siliguri', 'WhatsApp bot', 'Customers book a bike service on WhatsApp, any time of day.', ['Customer asks', 'Bot finds a slot', 'Booked'], 'babajee', 'assets/c9d7d68a0d81656700be2cb7241452ba.jpg'],
+['Babajee Garage', 'BG', 'Automobile · Two-wheeler garage', 'WhatsApp bot', 'Customers book a bike service on WhatsApp, any time of day.', ['Customer asks', 'Bot finds a slot', 'Booked'], 'babajee', 'assets/c9d7d68a0d81656700be2cb7241452ba.jpg'],
 ['Science Helps', 'SH', 'Education · GCSE and A-Level', 'Lead bot and AI calls', 'Replies to every new student enquiry on WhatsApp, then calls them.', ['Lead comes in', 'AI answers and calls', 'Trial class booked'], 'globalreach', 'assets/dbb11fb392e6bd32670a049c602a60c0.jpg'],
 ['Shubh Labh Creations', 'SL', 'D2C and retail · Festive decor', 'Billing app', 'Show an item to the camera and it is added to the bill.', ['Item on camera', 'Matched', 'Bill sent'], 'shubhlabh'],
 ['TE Connectivity', 'TE', 'Manufacturing · Electronics', 'Data agent', 'Finds which TE part can replace a competitor’s part, across 15,000+ parts.', ['Reads distributor sites', 'Compares specs', 'Lists the match'], 'te', 'assets/6943bb84f4c57e997a3a3a523b87bd2a.jpg'],

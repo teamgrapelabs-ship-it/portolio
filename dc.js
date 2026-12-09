@@ -17,7 +17,7 @@
 
   function load(name) {
     if (!defs[name]) {
-      defs[name] = fetch('components/' + name + '.dc.html').then((r) => r.text()).then((txt) => {
+      defs[name] = fetch('components/' + name + '.dc.html?v=' + (window.SITE_VERSION || ''), { cache: 'no-cache' }).then((r) => r.text()).then((txt) => {
         const doc = new DOMParser().parseFromString(txt, 'text/html');
         const x = doc.querySelector('x-dc');
         const helmet = x.querySelector('helmet');

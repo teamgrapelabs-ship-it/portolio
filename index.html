@@ -23,8 +23,9 @@ html{scroll-behavior:smooth}
 <script>
 /* Paste your Calendly link here. Every "Book a call" button opens it. */
 window.CALENDLY_URL = 'https://calendly.com/teamgrapelabs/30min';
+window.SITE_VERSION = '3';
 </script>
-<script src="dc.js"></script>
+<script src="dc.js?v=3"></script>
 <script>
 (function () {
   var app = document.getElementById('app');
@@ -35,7 +36,8 @@ window.CALENDLY_URL = 'https://calendly.com/teamgrapelabs/30min';
     var w = document.documentElement.clientWidth;
     var base = mobile ? 390 : 1440;
     var z = mobile ? Math.min(w / base, 1.25) : Math.min(1, w / base);
-    app.style.zoom = z;
+    if (Math.abs(z - 1) < 0.03) z = 1;
+    app.style.zoom = z === 1 ? '' : z;
   }
   fit();
   window.addEventListener('resize', fit);

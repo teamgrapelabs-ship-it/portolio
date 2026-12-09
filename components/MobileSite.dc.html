@@ -30,8 +30,7 @@ body{margin:0}
 <a href="#call" style="font-size:13.5px;font-weight:700;background:#D4880A;color:#1C0A30;padding:10px 16px;border-radius:999px;text-decoration:none">Book a call</a>
 </div>
 <div style="padding:22px 18px 0">
-<span style="display:block;font-size:11.5px;font-weight:700;letter-spacing:.14em;color:#A86A00">GRAPELABS AI</span>
-<h1 style="margin:6px 0 6px;font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1">Portfolio</h1>
+<h1 style="margin:0 0 6px;font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1">Portfolio</h1>
 <span style="display:block;font-size:15px;color:#6A5F7A;line-height:1.45">16 systems we’ve built for real businesses.</span>
 <div style="display:flex;background:#EDE7F4;border-radius:999px;padding:4px;margin-top:18px">
 <button class="ms" onClick="{{toWork}}" style="background:{{wBg}};color:{{wFg}};box-shadow:{{wSh}}">Our work</button>
@@ -57,7 +56,7 @@ body{margin:0}
 <span style="display:block;font-size:22px;font-weight:800;letter-spacing:-.025em;line-height:1.15;margin:12px 0 4px">{{c.prod}}</span>
 <span style="display:block;font-size:14px;color:#4A3D5C;line-height:1.45">{{c.desc}}</span>
 <div style="margin-top:12px;border:1px solid #E9E3F1;border-radius:14px;overflow:hidden;height:280px;background:#F6F3FA">
-<div style="width:1280px;height:860px;transform-origin:0 0;transform:scale(.3767) translate(-376px,-44px);pointer-events:none"><dc-import name="{{c.demo}}"></dc-import></div>
+<div style="width:1280px;height:860px;transform-origin:0 0;transform:scale(.3767) translate3d(-376px,-44px,0);will-change:transform;pointer-events:none"><dc-import name="{{c.demo}}"></dc-import></div>
 </div>
 <div style="display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 4px"><span style="font-size:11.5px;font-weight:700;letter-spacing:.12em;color:#A86A00">HOW IT WORKS</span><span style="font-size:12px;color:#6A5F7A">Tap a step to see it</span></div>
 <div style="display:flex;flex-direction:column;gap:6px">
@@ -175,7 +174,7 @@ componentDidMount(){ this.t2 = setInterval(() => this.sync(), 400); }
 host(id){ const el = document.getElementById(id); const h = el && el.querySelector('dc-import'); return h && h.__inst; }
 active(inst){ try { const st = inst.renderVals().steps || []; const cnt = {}; st.forEach((x) => { cnt[x.bd] = (cnt[x.bd] || 0) + 1; }); let i = st.findIndex((x) => cnt[x.bd] === 1); if (i < 0) i = st.findIndex((x) => x.bg === '#FFFFFF'); return i; } catch (e) { return -1; } }
 sync(){ if (this.state.num) return; const act = Object.assign({}, this.state.act); let ch = false; CARDS.forEach((c) => { const inst = this.host(c.id); if (!inst) return; const a = this.active(inst); if (a !== act[c.id]) { act[c.id] = a; ch = true; } }); if (ch) this.setState({ act }); }
-go(id, i){ const inst = this.host(id); if (!inst) return; const st = inst.renderVals().steps || []; if (st[i] && st[i].pick) st[i].pick(); clearInterval(inst.t); const act = Object.assign({}, this.state.act); act[id] = i; this.setState({ act }); }
+go(id, i){ const inst = this.host(id); if (!inst) return; const st = inst.renderVals().steps || []; if (st[i] && st[i].pick) st[i].pick(); const act = Object.assign({}, this.state.act); act[id] = i; this.setState({ act }); }
 renderVals() {
 const s = this.state;
 const IND = {"Travel and hospitality": ["suvidhaa", "hotel"], "D2C and retail": ["morpankh", "shubhlabh", "yunut", "maharaja", "nudge", "instaintel"], "Education": ["globalreach", "speakup"], "Sports and fitness": ["kcc", "crew"], "Manufacturing": ["te"], "Automobile": ["babajee"], "Healthcare": ["talkitout"], "Professional services": ["outreach"]};
