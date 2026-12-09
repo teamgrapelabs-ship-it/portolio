@@ -10,9 +10,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
 <style>
 html,body{margin:0;background:#F6F3FA}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html{scroll-behavior:smooth}
 #app{transform-origin:top left}
-#app.mobile{width:390px}
+#app.mobile{width:390px;margin:0 auto}
 #app.desktop{width:1440px;margin:0 auto}
 .loading{font-family:Inter,sans-serif;color:#6A5F7A;padding:40px;text-align:center}
 </style>
@@ -23,18 +24,19 @@ html{scroll-behavior:smooth}
 <script>
 (function () {
   var app = document.getElementById('app');
-  var mobile = window.matchMedia('(max-width: 820px)').matches;
+  var phone = Math.min(screen.width, screen.height) < 600;
+  var mobile = phone || window.matchMedia('(max-width: 820px)').matches;
   app.className = mobile ? 'mobile' : 'desktop';
   function fit() {
     var w = document.documentElement.clientWidth;
     var base = mobile ? 390 : 1440;
-    var z = mobile ? w / base : Math.min(1, w / base);
+    var z = mobile ? Math.min(w / base, 1.25) : Math.min(1, w / base);
     app.style.zoom = z;
   }
   fit();
   window.addEventListener('resize', fit);
   // Switch layout if the window crosses the breakpoint (e.g. rotating a tablet)
-  window.matchMedia('(max-width: 820px)').addEventListener('change', function () { location.reload(); });
+  if (!phone) window.matchMedia('(max-width: 820px)').addEventListener('change', function () { location.reload(); });
   app.innerHTML = '';
   var host = document.createElement('div');
   app.appendChild(host);

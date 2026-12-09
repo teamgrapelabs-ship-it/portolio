@@ -68,7 +68,7 @@
       }
       if (tag === 'sc-if') { if (fill(n.getAttribute('value'), scope)) build(Array.from(n.childNodes), scope, out); return; }
       if (tag === 'script') return;
-      if (tag === 'dc-import') { const h = document.createElement('dc-import'); h.setAttribute('name', n.getAttribute('name')); h.style.display = 'contents'; out.push(h); return; }
+      if (tag === 'dc-import') { const nm = fill(n.getAttribute('name'), scope); if (!nm) return; const h = document.createElement('dc-import'); h.setAttribute('name', nm); h.style.display = 'contents'; out.push(h); return; }
       const el = n.namespaceURI && n.namespaceURI !== 'http://www.w3.org/1999/xhtml' ? document.createElementNS(n.namespaceURI, n.tagName) : document.createElement(tag);
       el.__h = {};
       Array.from(n.attributes).forEach((a) => {
