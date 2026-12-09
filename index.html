@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrapeLabs AI · Our work</title>
+<meta name="description" content="Systems GrapeLabs AI has built for real businesses, and what they give back.">
+<link rel="icon" href="assets/343038e63f384890533ab248be6b6a18.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+html,body{margin:0;background:#F6F3FA}
+html{scroll-behavior:smooth}
+#app{transform-origin:top left}
+#app.mobile{width:390px}
+#app.desktop{width:1440px;margin:0 auto}
+.loading{font-family:Inter,sans-serif;color:#6A5F7A;padding:40px;text-align:center}
+</style>
+</head>
+<body>
+<div id="app"><div class="loading">Loading…</div></div>
+<script src="dc.js"></script>
+<script>
+(function () {
+  var app = document.getElementById('app');
+  var mobile = window.matchMedia('(max-width: 820px)').matches;
+  app.className = mobile ? 'mobile' : 'desktop';
+  function fit() {
+    var w = document.documentElement.clientWidth;
+    var base = mobile ? 390 : 1440;
+    var z = mobile ? w / base : Math.min(1, w / base);
+    app.style.zoom = z;
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  // Switch layout if the window crosses the breakpoint (e.g. rotating a tablet)
+  window.matchMedia('(max-width: 820px)').addEventListener('change', function () { location.reload(); });
+  app.innerHTML = '';
+  var host = document.createElement('div');
+  app.appendChild(host);
+  DC.mount(mobile ? 'MobileSite' : 'Portfolio4', host).then(function () {
+    if (location.hash) { var t = document.querySelector(location.hash); if (t) setTimeout(function () { t.scrollIntoView(); }, 300); }
+  });
+})();
+</script>
+</body>
+</html>

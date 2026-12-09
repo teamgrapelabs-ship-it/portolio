@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Outreach engine demo</title>
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.in{animation:in .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes type{from{width:0}to{width:100%}}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.gm{font-family:Arial,Helvetica,sans-serif}
+mark{background:#FFE58F;color:inherit;border-radius:3px;padding:0 2px}
+</style>
+</helmet>
+<div style="width:1280px;height:860px;box-sizing:border-box;padding:44px;background:#F6F3FA;font-family:Inter,system-ui,sans-serif;color:#1C0A30;display:flex;gap:32px">
+
+<div style="width:300px;flex:none;display:flex;flex-direction:column;gap:14px">
+<span style="align-self:flex-start;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:#FFFFFF;border:1px solid #E4DDEE;color:#4A3D5C">Sales</span>
+<span style="font-size:22px;font-weight:700;letter-spacing:-.02em">Outreach Engine</span>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#A86A00">HOW IT WORKS</span><h2 style="margin:0;font-size:27px;font-weight:700;letter-spacing:-.03em;line-height:1.12">What happens every morning</h2></div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+<button onClick="{{s.pick}}" style="all:unset;cursor:pointer;display:flex;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid {{s.bd}};background:{{s.bg}};min-height:44px;box-sizing:border-box;align-items:center">
+<span class="mono" style="font-size:12px;color:{{s.nc}}">{{s.n}}</span><span style="font-size:14px;font-weight:600">{{s.label}}</span>
+</button>
+</sc-for>
+</div>
+<div style="margin-top:auto;background:#FFFFFF;border:1px solid #E9E3F1;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:12px;font-weight:700;color:#6B7280;letter-spacing:.06em">HOW WE USE IT</span>
+<span style="font-size:13px;color:#374151;line-height:1.6">GrapeLabs runs its own pipeline on this, and we built a version for a consultant targeting real estate and D2C.</span>
+</div>
+</div>
+
+<div style="flex:1;min-width:0;background:#FFFFFF;border:1px solid #E9E3F1;border-radius:14px;box-shadow:0 24px 60px rgba(30,40,80,.12);overflow:hidden;display:flex;flex-direction:column">
+<div style="height:40px;flex:none;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid #EEF0F4">
+<span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span><span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span><span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span>
+<span style="font-size:13px;color:#6B7280;margin-left:6px">Outreach · Campaign: Travel founders, India</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid #EEF0F4">
+<sc-for list="{{funnel}}" as="f" hint-placeholder-count="5"><div style="padding:12px 16px;display:flex;flex-direction:column;gap:2px;background:{{f.bg}};border-right:1px solid #EEF0F4"><span style="font-size:11px;color:#6B7280">{{f.l}}</span><span style="font-size:20px;font-weight:800;color:{{f.c}}">{{f.v}}</span></div></sc-for>
+</div>
+<div style="flex:1;min-height:0;padding:18px 22px">
+
+<sc-if value="{{v0}}" hint-placeholder-val="{{ false }}">
+<div class="in" style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span style="font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px;background:#F1F2F5">Industry: Travel agencies</span><span style="font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px;background:#F1F2F5">Title: Founder, Owner</span><span style="font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px;background:#F1F2F5">India</span><span style="font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px;background:#F1F2F5">10 to 50 staff</span></div>
+<div style="border:1px solid #EEF0F4;border-radius:12px;overflow:hidden;font-size:12.5px">
+<div style="display:grid;grid-template-columns:1.2fr 1.4fr 0.8fr 1fr;padding:9px 12px;background:#F7F8FA;color:#6B7280;font-weight:600"><span>Name</span><span>Company</span><span>City</span><span>Email</span></div>
+<sc-for list="{{leads}}" as="l" hint-placeholder-count="5"><div style="display:grid;grid-template-columns:1.2fr 1.4fr 0.8fr 1fr;padding:10px 12px;border-top:1px solid #EEF0F4"><b>{{l.n}}</b><span>{{l.c}}</span><span style="color:#4B5563">{{l.city}}</span><span style="color:#1E7A46;font-weight:600">Verified</span></div></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{v1}}" hint-placeholder-val="{{ true }}">
+<div class="in" style="display:flex;gap:16px">
+<div style="flex:1;border:1px solid #EEF0F4;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:15px;font-weight:700">Rohan Mehra · Himalayan Trails</span>
+<span style="font-size:12px;color:#6B7280">Read: website, Instagram, LinkedIn, Google reviews</span>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.5">
+<span>• Runs group tours to Bhutan and Sikkim, 6 to 12 people</span>
+<span>• Bookings happen over WhatsApp, no online form</span>
+<span>• Posted a Bhutan reel last week, 48K views</span>
+<span>• Reviews praise guides, complain about slow replies</span>
+</div>
+</div>
+<div style="width:250px;flex:none;border:1.5px solid #DCCBF2;background:#F7F2FD;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:11px;font-weight:700;color:#4A1080;letter-spacing:.08em">ANGLE CHOSEN</span>
+<span style="font-size:14px;font-weight:700;line-height:1.35">Slow WhatsApp replies are costing group bookings</span>
+<span style="font-size:12px;color:#4B5563;line-height:1.5">Proof point: 3 reviews mention waiting for a reply.</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{v2}}" hint-placeholder-val="{{ false }}">
+<div class="in gm" style="display:flex;flex-direction:column;gap:10px;max-width:640px">
+<div style="display:flex;justify-content:space-between;font-size:13px;color:#5F6368"><span>To: <b style="color:#202124">rohan@himalayantrails</b></span><span>Sent Mon 10:14 AM</span></div>
+<span style="font-size:17px;color:#202124">Your Bhutan reel, and the replies after it</span>
+<span style="font-size:14px;line-height:1.65;color:#202124">Hi Rohan,<br><br>Saw the Bhutan reel, <mark>48K views</mark> is a great week. I also noticed a few reviews mention <mark>waiting for a reply on WhatsApp</mark>, which is usually when group enquiries go cold.<br><br>We set up WhatsApp assistants for tour operators that answer dates, prices and itineraries instantly, and hand serious groups to you.<br><br>Worth a 15 minute look?<br><br>Shaka, GrapeLabs</span>
+</div>
+</sc-if>
+
+<sc-if value="{{v3}}" hint-placeholder-val="{{ false }}">
+<div class="in gm" style="display:flex;flex-direction:column;gap:10px;max-width:640px">
+<span style="align-self:flex-start;font-family:Inter,sans-serif;font-size:11.5px;font-weight:700;color:#8A5300;background:#FFF4E0;padding:4px 10px;border-radius:999px">No reply in 4 days · follow up 2, rewritten</span>
+<div style="display:flex;justify-content:space-between;font-size:13px;color:#5F6368"><span>To: <b style="color:#202124">rohan@himalayantrails</b></span><span>Fri 9:40 AM</span></div>
+<span style="font-size:14px;line-height:1.65;color:#202124">Hi Rohan,<br><br>Saw you just opened <mark>bookings for the April Sikkim batch</mark>. That launch week is when most messages come in at once.<br><br>Happy to show you how another tour operator now answers every enquiry within a minute, even at night. Here's a 2 minute demo.<br><br>Shaka</span>
+</div>
+</sc-if>
+
+<sc-if value="{{v4}}" hint-placeholder-val="{{ false }}">
+<div class="in" style="display:flex;gap:16px">
+<div class="gm" style="flex:1;border:1px solid #EEF0F4;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:13px;color:#5F6368"><b style="color:#202124">Rohan Mehra</b> replied · Fri 11:02 AM</span>
+<span style="font-size:14px;line-height:1.6;color:#202124">This is exactly our problem in season. Can we talk Monday?</span>
+<span style="align-self:flex-start;font-family:Inter,sans-serif;font-size:11.5px;font-weight:700;color:#145C34;background:#E7F6EE;padding:4px 10px;border-radius:999px">Positive reply detected · sequence stopped</span>
+</div>
+<div style="width:250px;flex:none;border:1.5px solid #4A1080;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:11px;font-weight:700;color:#4A1080;letter-spacing:.08em">CALL BOOKED</span>
+<span style="font-size:16px;font-weight:800">Mon, 8 Dec · 11:30 AM</span>
+<span style="font-size:12.5px;color:#4B5563;line-height:1.5">Research notes and both emails attached to the invite.</span>
+</div>
+</div>
+</sc-if>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { step: 0 }; }
+componentDidMount(){ this.start(); }
+componentWillUnmount(){ clearInterval(this.t); }
+start(){ clearInterval(this.t); this.t = setInterval(() => this.setState({ step: (this.state.step + 1) % 5 }), 3400); }
+renderVals() {
+const st = this.state.step;
+const data = [['01','Find the right leads'],['02','Research each one'],['03','First email, personal'],['04','Follow up, something new'],['05','Reply in, call booked']];
+const steps = data.map((d, i) => ({ n: d[0], label: d[1], bg: i === st ? '#FFFFFF' : 'transparent', bd: i === st ? '#4A1080' : 'transparent', nc: i <= st ? '#4A1080' : '#9CA3AF', pick: () => { this.setState({ step: i }); this.start(); } }));
+const funnel = [['Found', '240'], ['Researched', '238'], ['Emailed', '236'], ['Replied', '19'], ['Calls booked', '7']].map((f, i) => ({ l: f[0], v: f[1], bg: i === st ? '#F7F2FD' : '#FFFFFF', c: i === st ? '#4A1080' : '#1C0A30' }));
+const leads = [['Rohan Mehra', 'Himalayan Trails', 'Delhi'], ['Sneha Iyer', 'Coastline Getaways', 'Kochi'], ['Vivek Bansal', 'Desert Route Holidays', 'Jaipur'], ['Ankita Ghosh', 'Northeast Escapes', 'Guwahati'], ['Farhan Qureshi', 'Valley Tours', 'Srinagar']].map((l) => ({ n: l[0], c: l[1], city: l[2] }));
+return { steps, funnel, leads, v0: st === 0, v1: st === 1, v2: st === 2, v3: st === 3, v4: st === 4 };
+}
+}
+</script>
+</body>
+</html>

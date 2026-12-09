@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Suvidhaa Aapki demo</title>
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.in{animation:in .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes flash{0%{background:#B9EFCD}100%{background:#EAF8EF}}
+.flash{animation:flash 1.6s ease-out both}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.gm{font-family:Arial,Helvetica,sans-serif}
+.hl{transition:background .4s}
+</style>
+</helmet>
+<div style="width:1280px;height:860px;box-sizing:border-box;padding:44px;background:#F6F3FA;font-family:Inter,system-ui,sans-serif;color:#1C0A30;display:flex;gap:32px">
+
+<div style="width:300px;flex:none;display:flex;flex-direction:column;gap:14px">
+<span style="align-self:flex-start;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:#FFFFFF;border:1px solid #E4DDEE;color:#4A3D5C">Travel · Tour packages</span>
+<span style="display:flex;align-items:center;gap:12px"><span style="height:46px;flex:none;padding:4px 8px;box-sizing:border-box;background:#FFFFFF;border:1px solid #E9E3F1;border-radius:10px;display:flex;align-items:center"><img src="assets/fcc4ae292b6fb6abdd7e99db65b0ee1b.jpg" alt="Suvidhaa Aapki logo" style="height:36px;max-width:92px;object-fit:contain"></span><span style="font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.1">Suvidhaa Aapki</span></span>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#A86A00">HOW IT WORKS</span><h2 style="margin:0;font-size:27px;font-weight:700;letter-spacing:-.03em;line-height:1.12">What happens when a rate email lands</h2></div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<button onClick="{{s.pick}}" style="all:unset;cursor:pointer;display:flex;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid {{s.bd}};background:{{s.bg}};min-height:44px;box-sizing:border-box">
+<span class="mono" style="font-size:12px;color:{{s.nc}};padding-top:2px">{{s.n}}</span>
+<span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600">{{s.label}}</span><span style="font-size:12px;color:#6A5F7A">{{s.sub}}</span></span>
+</button>
+</sc-for>
+</div>
+<div style="margin-top:auto;background:#FFFFFF;border:1px solid #E9E3F1;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:3px"><sc-for list="{{stars}}" as="x" hint-placeholder-count="5"><svg width="14" height="14" viewBox="0 0 24 24" fill="#D4880A" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.4L12 17.8 5.4 21.8l1.8-7.4L1.5 9.5 9 8.9z"/></svg></sc-for></div>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#1F2937">"Every season my team spent days copying hotel rates into our quotation software. Now rates are in the sheet the same day the hotel sends them, and we quote faster than before."</p>
+<div style="display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px;border-radius:50%;background:#F1EAFB;color:#4A1080;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">H</span><span style="display:flex;flex-direction:column"><span style="font-size:13px;font-weight:700">Hemant</span><span style="font-size:12px;color:#6A5F7A">Suvidhaa Aapki</span></span></div>
+</div>
+</div>
+
+<div style="flex:1;position:relative">
+
+<div style="position:absolute;left:0;top:0;width:580px;height:600px;background:#FFFFFF;border:1px solid #E9E3F1;border-radius:14px;box-shadow:0 24px 60px rgba(30,40,80,.12);overflow:hidden;display:flex;flex-direction:column">
+<div style="height:52px;flex:none;display:flex;align-items:center;gap:12px;padding:0 14px;background:#F6F8FC">
+<span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span><span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span><span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span>
+<span class="gm" style="font-size:18px;color:#444746;margin-left:6px">Mail</span>
+<span class="gm" style="flex:1;height:34px;border-radius:17px;background:#E9EEF6;display:flex;align-items:center;padding:0 14px;font-size:13px;color:#5F6368">Search mail</span>
+<span style="width:28px;height:28px;border-radius:50%;background:#7C5CBF;color:#FFFFFF;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">S</span>
+</div>
+<div style="flex:1;display:flex;min-height:0;background:#F6F8FC">
+<div style="width:44px;flex:none;display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:12px">
+<span style="width:20px;height:16px;border-radius:3px;border:2px solid #5F6368;box-sizing:border-box"></span><span style="width:18px;height:18px;border-radius:50%;border:2px solid #5F6368;box-sizing:border-box"></span><span style="width:18px;height:14px;border:2px solid #5F6368;border-radius:2px;box-sizing:border-box"></span>
+</div>
+<div class="gm" style="flex:1;min-width:0;background:#FFFFFF;border-radius:14px 0 0 0;overflow:hidden">
+
+<sc-if value="{{inbox}}" hint-placeholder-val="{{ false }}">
+<div class="in" style="display:flex;flex-direction:column;font-size:13px">
+<div style="display:flex;gap:14px;padding:12px 16px;background:#F2F6FC;border-bottom:1px solid #EEF0F2;align-items:center"><span style="width:150px;flex:none;font-weight:700">Wanderlust Holidays</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b>Quote: Dubai 01 to 08 Oct, 09 adults</b> <span style="color:#5F6368">- Dear Team, Greetings !!! Please find the quote...</span></span><span style="font-weight:700;font-size:12px">10:42</span></div>
+<div style="display:flex;gap:14px;padding:12px 16px;border-bottom:1px solid #EEF0F2;color:#3C4043"><span style="width:150px;flex:none">Coral Sands Resort</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Revised contracted rates <span style="color:#5F6368">- PFA tariff Dec to Mar</span></span><span style="font-size:12px;color:#5F6368">9:15</span></div>
+<div style="display:flex;gap:14px;padding:12px 16px;border-bottom:1px solid #EEF0F2;color:#3C4043"><span style="width:150px;flex:none">Pinewood Retreat</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Re: Group block, Jan <span style="color:#5F6368">- Confirming 12 rooms</span></span><span style="font-size:12px;color:#5F6368">Yesterday</span></div>
+<div style="display:flex;gap:14px;padding:12px 16px;border-bottom:1px solid #EEF0F2;color:#3C4043"><span style="width:150px;flex:none">Rajmahal Lake Palace</span><span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Updated amenities list 2027</span><span style="font-size:12px;color:#5F6368">2 Dec</span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+<div class="in" style="padding:18px 22px;display:flex;flex-direction:column;gap:9px;font-size:13px;line-height:1.45;color:#222222">
+<div style="display:flex;gap:12px;align-items:flex-start">
+<span style="width:40px;height:40px;flex:none;border-radius:50%;background:#F6E33B;color:#3A3000;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1">WANDER<br>LUST</span>
+<span style="display:flex;flex-direction:column"><span><b style="font-size:14px">Wanderlust Holidays</b> <span style="color:#5F6368;font-size:12px">&lt;reservations@wanderlustdmc.in&gt;</span></span><span style="color:#5F6368;font-size:12px">to me ▾</span></span>
+</div>
+<span>Dear Team,</span>
+<span>Greetings !!!</span>
+<span>Please find the quote below</span>
+<span>Date of travel - <span class="hl" style="background:{{hl}}">01 Oct - 08 Oct</span><br>No of pax - <span class="hl" style="background:{{hl}}">09 adults</span><br>No of rooms - <span class="hl" style="background:{{hl}}">03 dbl + 01 triple</span></span>
+<span style="color:#E53935;font-size:14px">Total Cost per person is <span class="hl" style="background:{{hl}}">Rs 1,55,000/- + 5% TCS</span></span>
+<span style="align-self:flex-start;background:#FFFF00;font-weight:700">Flight Schedule</span>
+<div style="border:1px solid #000000;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center;font-size:12px">
+<span style="border:1px solid #000000;padding:3px">DATE</span><span style="border:1px solid #000000;padding:3px">SECTOR</span><span style="border:1px solid #000000;padding:3px">FLIGHT NO</span><span style="border:1px solid #000000;padding:3px">ETD</span><span style="border:1px solid #000000;padding:3px">ETA</span>
+<span style="border:1px solid #000000;padding:3px">01 Oct</span><span style="border:1px solid #000000;padding:3px">CCU - DXB</span><span style="border:1px solid #000000;padding:3px">EK 573</span><span style="border:1px solid #000000;padding:3px">20 45</span><span style="border:1px solid #000000;padding:3px">00 05 (+1)</span>
+<span style="border:1px solid #000000;padding:3px">08 Oct</span><span style="border:1px solid #000000;padding:3px">DXB - CCU</span><span style="border:1px solid #000000;padding:3px">EK 572</span><span style="border:1px solid #000000;padding:3px">13 05</span><span style="border:1px solid #000000;padding:3px">19 15</span>
+</div>
+<span style="align-self:flex-start;background:#FFFF00;font-weight:700">Includes:</span>
+<span>• <b>04</b> nights accommodation on <b>BB</b> basis [<span class="hl" style="color:#6A1B9A;background:{{hl}}">THE CANVAS BY SOFITEL - 02-06 OCT</span>] - <span style="color:#E53935">Guaranteed Early Check in</span></span>
+<span>• <b>02</b> nights accommodation on <b>BB</b> basis [<span class="hl" style="color:#6A1B9A;background:{{hl}}">RADISSON BLU YAS ISLAND -4* - 06-08 OCT</span>]</span>
+<span>• Burj Khalifa <b>PRIME HRS</b> with <b>PVT</b> transfers <span style="color:#C62828">-02 OCT</span></span>
+</div>
+</sc-if>
+
+</div>
+</div>
+</div>
+
+<sc-if value="{{s2}}" hint-placeholder-val="{{ true }}">
+<div class="in" style="position:absolute;right:0;top:40px;width:286px;background:#FFFFFF;border:1px solid #DCCBF2;border-radius:14px;box-shadow:0 24px 60px rgba(74,16,128,.16);padding:16px;display:flex;flex-direction:column;gap:11px">
+<div style="display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A1080" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5 13.8 11.3 12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg><span style="font-size:14px;font-weight:700;color:#4A1080">AI extracted</span></div>
+<div class="mono" style="display:grid;grid-template-columns:86px minmax(0,1fr);row-gap:8px;column-gap:10px;font-size:11.5px;line-height:1.35">
+<span style="color:#6B7280">supplier</span><span>Wanderlust Holidays</span>
+<span style="color:#6B7280">dates</span><span>01 to 08 Oct</span>
+<span style="color:#6B7280">pax / rooms</span><span>9 adults · 3 dbl + 1 tpl</span>
+<span style="color:#6B7280">per person</span><span>₹1,55,000 + 5% TCS</span>
+<span style="color:#6B7280">flights</span><span>EK 573 / EK 572</span>
+<span style="color:#6B7280">hotel 1</span><span>Canvas by Sofitel · 4N · BB</span>
+<span style="color:#6B7280">hotel 2</span><span>Radisson Blu Yas · 2N · BB</span>
+<span style="color:#6B7280">perks</span><span>Early check in, 2 park entries</span>
+</div>
+<span style="align-self:flex-start;font-size:12px;font-weight:600;color:#1E7A46;background:#E7F6EE;padding:5px 10px;border-radius:999px">Both hotels matched in master sheet</span>
+</div>
+</sc-if>
+
+<sc-if value="{{s3}}" hint-placeholder-val="{{ true }}">
+<div class="in" style="position:absolute;left:60px;bottom:0;width:800px;background:#FFFFFF;border:1px solid #E9E3F1;border-radius:14px;box-shadow:0 30px 70px rgba(30,40,80,.18);overflow:hidden">
+<div style="height:40px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid #EEF0F4">
+<span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span><span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span><span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span>
+<span style="width:16px;height:16px;border-radius:4px;background:#1E8E4F;margin-left:8px"></span>
+<span style="font-size:13px;font-weight:600">Hotel rates master</span>
+<span style="font-size:12px;color:#6B7280">· Hotel rates · Facilities</span>
+<span style="margin-left:auto;font-size:12px;color:#1E7A46">Updated automatically</span>
+</div>
+<div style="font-size:12px">
+<div style="display:grid;grid-template-columns:32px 1.9fr 0.8fr 1fr 0.5fr 0.5fr 1.7fr 0.9fr;background:#F7F8FA;color:#6B7280;font-weight:600;border-bottom:1px solid #E5E7EB"><span style="padding:8px;border-right:1px solid #E5E7EB"></span><span style="padding:8px">Hotel</span><span style="padding:8px">City</span><span style="padding:8px">Dates</span><span style="padding:8px">Nts</span><span style="padding:8px">Plan</span><span style="padding:8px">Facilities</span><span style="padding:8px">Updated</span></div>
+<div style="display:grid;grid-template-columns:32px 1.9fr 0.8fr 1fr 0.5fr 0.5fr 1.7fr 0.9fr;border-bottom:1px solid #EEF0F4"><span style="padding:8px;color:#9CA3AF;border-right:1px solid #E5E7EB">41</span><span style="padding:8px">Atlantis The Palm</span><span style="padding:8px">Dubai</span><span style="padding:8px">10-14 Nov</span><span style="padding:8px">4</span><span style="padding:8px">HB</span><span style="padding:8px">Aquaventure access</span><span style="padding:8px;color:#6B7280">3 days ago</span></div>
+<div class="flash" style="display:grid;grid-template-columns:32px 1.9fr 0.8fr 1fr 0.5fr 0.5fr 1.7fr 0.9fr;border-bottom:1px solid #EEF0F4;font-weight:600"><span style="padding:8px;color:#9CA3AF;border-right:1px solid #E5E7EB;font-weight:400">42</span><span style="padding:8px">The Canvas by Sofitel</span><span style="padding:8px">Dubai</span><span style="padding:8px">02-06 Oct</span><span style="padding:8px">4</span><span style="padding:8px">BB</span><span style="padding:8px">Early check in</span><span style="padding:8px;color:#1E7A46">Just now</span></div>
+<div class="flash" style="display:grid;grid-template-columns:32px 1.9fr 0.8fr 1fr 0.5fr 0.5fr 1.7fr 0.9fr;border-bottom:1px solid #EEF0F4;font-weight:600"><span style="padding:8px;color:#9CA3AF;border-right:1px solid #E5E7EB;font-weight:400">43</span><span style="padding:8px">Radisson Blu Yas Island</span><span style="padding:8px">Abu Dhabi</span><span style="padding:8px">06-08 Oct</span><span style="padding:8px">2</span><span style="padding:8px">BB</span><span style="padding:8px">2 theme park entries</span><span style="padding:8px;color:#1E7A46">Just now</span></div>
+<div style="display:grid;grid-template-columns:32px 1.9fr 0.8fr 1fr 0.5fr 0.5fr 1.7fr 0.9fr"><span style="padding:8px;color:#9CA3AF;border-right:1px solid #E5E7EB">44</span><span style="padding:8px">Rove Downtown</span><span style="padding:8px">Dubai</span><span style="padding:8px">15-19 Nov</span><span style="padding:8px">4</span><span style="padding:8px">RO</span><span style="padding:8px">Pool, metro access</span><span style="padding:8px;color:#6B7280">1 week ago</span></div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { step: 0 }; }
+componentDidMount(){ this.start(); }
+componentWillUnmount(){ clearInterval(this.t); }
+start(){ clearInterval(this.t); this.t = setInterval(() => this.setState({ step: (this.state.step + 1) % 4 }), 3200); }
+renderVals() {
+const st = this.state.step;
+const data = [['01','Supplier email lands','Rates, hotels, flights, inclusions'],['02','AI reads every line','Even messy tables and colours'],['03','Pulls clean fields','Matched to hotels in the master'],['04','Sheet updates itself','Ready for the quotation software']];
+const steps = data.map((d, i) => ({ n: d[0], label: d[1], sub: d[2], bg: i === st ? '#FFFFFF' : 'transparent', bd: i === st ? '#4A1080' : 'transparent', nc: i <= st ? '#4A1080' : '#9CA3AF', pick: () => { this.setState({ step: i }); this.start(); } }));
+return { steps, stars: [1,2,3,4,5], inbox: st === 0, open: st >= 1, hl: st >= 1 ? '#FFE58F' : 'transparent', s2: st >= 2, s3: st >= 3 };
+}
+}
+</script>
+</body>
+</html>

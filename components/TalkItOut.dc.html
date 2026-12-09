@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Talk It Out website demo</title>
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.in{animation:in .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.fl{animation:float 5s ease-in-out infinite}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.fr{font-family:Fraunces,Georgia,serif}
+.gg{font-family:Arial,Helvetica,sans-serif}
+</style>
+</helmet>
+<div style="width:1280px;height:860px;box-sizing:border-box;padding:44px;background:#F6F3FA;font-family:Inter,system-ui,sans-serif;color:#1C0A30;display:flex;gap:32px">
+
+<div style="width:300px;flex:none;display:flex;flex-direction:column;gap:14px">
+<span style="align-self:flex-start;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:#FFFFFF;border:1px solid #E4DDEE;color:#4A3D5C">Mental health · Private practice</span>
+<span style="font-size:22px;font-weight:700;letter-spacing:-.02em">Talk It Out: A Wellness Space</span>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#A86A00">HOW IT WORKS</span><h2 style="margin:0;font-size:27px;font-weight:700;letter-spacing:-.03em;line-height:1.12">What happens when someone needs a session</h2></div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<button onClick="{{s.pick}}" style="all:unset;cursor:pointer;display:flex;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid {{s.bd}};background:{{s.bg}};min-height:44px;box-sizing:border-box">
+<span class="mono" style="font-size:12px;color:{{s.nc}};padding-top:2px">{{s.n}}</span>
+<span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600">{{s.label}}</span><span style="font-size:12px;color:#6A5F7A">{{s.sub}}</span></span>
+</button>
+</sc-for>
+</div>
+<div style="margin-top:auto;background:#FFFFFF;border:1px solid #E9E3F1;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:3px"><sc-for list="{{stars}}" as="x" hint-placeholder-count="5"><svg width="14" height="14" viewBox="0 0 24 24" fill="#D4880A" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.4L12 17.8 5.4 21.8l1.8-7.4L1.5 9.5 9 8.9z"/></svg></sc-for></div>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#1F2937">"New clients find me on Google and book a session on their own, without the back and forth on WhatsApp. The site feels calm, which matters a lot in my work."</p>
+<div style="display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px;border-radius:50%;background:#F1EAFB;color:#4A1080;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">AA</span><span style="display:flex;flex-direction:column"><span style="font-size:13px;font-weight:700">Abha Agarwal</span><span style="font-size:12px;color:#6A5F7A">Talk It Out: A Wellness Space</span></span></div>
+</div>
+</div>
+
+<div style="flex:1;min-width:0;position:relative">
+<div style="position:absolute;inset:0;background:#FFFFFF;border:1px solid #E9E3F1;border-radius:14px;box-shadow:0 24px 60px rgba(30,40,80,.12);overflow:hidden;display:flex;flex-direction:column">
+<div style="height:40px;flex:none;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid #EEF0F4">
+<span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span><span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span><span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span>
+<span style="margin-left:6px;flex:1;font-size:12px;color:#6B7280;background:#F3F4F6;border-radius:8px;padding:5px 10px">{{url}}</span>
+</div>
+
+<sc-if value="{{v0}}" hint-placeholder-val="{{ false }}">
+<div class="in gg" style="flex:1;padding:22px 30px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;align-items:center;gap:14px"><span style="font-size:22px;font-weight:700;color:#4285F4;letter-spacing:-.02em">Search</span><span style="flex:1;max-width:520px;height:42px;border-radius:21px;border:1px solid #DFE1E5;box-shadow:0 1px 6px rgba(32,33,36,.18);display:flex;align-items:center;padding:0 18px;font-size:14px;color:#202124">therapist for anxiety near me</span></div>
+<div style="display:flex;flex-direction:column;gap:6px;max-width:600px">
+<span style="display:flex;align-items:center;gap:10px"><span style="width:28px;height:28px;border-radius:50%;background:#E5EEE8;display:flex;align-items:center;justify-content:center;font-size:11px;color:#3F6B53;font-weight:700">TI</span><span style="display:flex;flex-direction:column"><span style="font-size:14px;color:#202124">Talk It Out: A Wellness Space</span><span style="font-size:12px;color:#4D5156">talkitout · book a session</span></span></span>
+<span style="font-size:20px;color:#1A0DAB">Talk It Out · Counselling and Therapy · Book Online</span>
+<span style="font-size:13.5px;color:#4D5156;line-height:1.5">A calm, private space for anxiety, stress and relationships. In-person and online sessions with Abha Agarwal. See open slots and book in a minute.</span>
+<div style="display:flex;gap:20px;font-size:13.5px;color:#1A0DAB;margin-top:4px"><span>Book a session</span><span>About Abha</span><span>What to expect</span><span>Fees</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px;max-width:600px;opacity:.55"><span style="font-size:18px;color:#1A0DAB">Find a therapist near you · Directory</span><span style="font-size:13px;color:#4D5156">Compare hundreds of listings...</span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{v1}}" hint-placeholder-val="{{ true }}">
+<div class="in" style="flex:1;display:flex;flex-direction:column;background:#F7F4EE">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 30px"><span class="fr" style="font-size:20px;font-weight:600;color:#2F4A3C">Talk It Out</span><span style="display:flex;gap:20px;font-size:13px;color:#4B5B52;align-items:center"><span>About</span><span>Sessions</span><span>Fees</span><span style="background:#2F4A3C;color:#FFFFFF;padding:9px 16px;border-radius:999px;font-weight:600">Book a session</span></span></div>
+<div style="flex:1;padding:26px 30px;display:flex;gap:26px;align-items:center">
+<div style="flex:1;display:flex;flex-direction:column;gap:14px">
+<span style="font-size:12px;letter-spacing:.16em;color:#7A8F82;font-weight:600">A WELLNESS SPACE</span>
+<span class="fr" style="font-size:44px;font-weight:500;line-height:1.05;color:#22352B">A safe space to <i>talk it out.</i></span>
+<span style="font-size:15px;line-height:1.6;color:#4B5B52;max-width:380px">Therapy for anxiety, stress and relationships, in person or online. No judgement, no rush.</span>
+<span style="align-self:flex-start;background:#2F4A3C;color:#FFFFFF;padding:13px 20px;border-radius:999px;font-weight:600;font-size:14px">See open slots</span>
+</div>
+<div class="fl" style="width:220px;height:260px;border-radius:120px 120px 20px 20px;background:#C9D8CC;position:relative;flex:none;overflow:hidden"><span style="position:absolute;left:30px;bottom:-20px;width:160px;height:160px;border-radius:50%;background:#9DB8A4"></span><span style="position:absolute;left:80px;top:60px;width:60px;height:60px;border-radius:50%;background:#F2E6D6"></span></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 30px 26px">
+<span style="background:#FFFFFF;border-radius:14px;padding:14px;font-size:13px;color:#22352B;font-weight:600">Individual sessions</span>
+<span style="background:#FFFFFF;border-radius:14px;padding:14px;font-size:13px;color:#22352B;font-weight:600">Couples and family</span>
+<span style="background:#FFFFFF;border-radius:14px;padding:14px;font-size:13px;color:#22352B;font-weight:600">Online, from anywhere</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{v2}}" hint-placeholder-val="{{ false }}">
+<div class="in" style="flex:1;display:flex;flex-direction:column;background:#F7F4EE;padding:26px 30px;gap:16px">
+<span class="fr" style="font-size:30px;font-weight:500;color:#22352B">Book your session</span>
+<div style="display:flex;gap:8px">
+<span style="flex:1;padding:12px;border-radius:12px;background:#2F4A3C;color:#FFFFFF;font-size:13px;font-weight:600;text-align:center">Individual · 50 min</span>
+<span style="flex:1;padding:12px;border-radius:12px;background:#FFFFFF;color:#22352B;font-size:13px;text-align:center">Couples · 60 min</span>
+<span style="flex:1;padding:12px;border-radius:12px;background:#FFFFFF;color:#22352B;font-size:13px;text-align:center">Online · 50 min</span>
+</div>
+<div style="display:flex;gap:8px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="5"><span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;border-radius:12px;background:{{d.bg}};color:{{d.fg}}"><span style="font-size:11px">{{d.w}}</span><span style="font-size:18px;font-weight:700">{{d.n}}</span></span></sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+<sc-for list="{{times}}" as="t" hint-placeholder-count="8"><span style="padding:11px 0;border-radius:10px;text-align:center;font-size:13px;background:{{t.bg}};color:{{t.fg}};border:1px solid {{t.bd}}">{{t.l}}</span></sc-for>
+</div>
+<span style="margin-top:auto;align-self:flex-end;background:#2F4A3C;color:#FFFFFF;padding:14px 22px;border-radius:999px;font-weight:600;font-size:14px">Confirm Fri 5 Dec, 11:00 AM</span>
+</div>
+</sc-if>
+
+<sc-if value="{{v3}}" hint-placeholder-val="{{ false }}">
+<div class="in" style="flex:1;display:flex;gap:20px;padding:26px 30px;background:#F7F4EE">
+<div style="flex:1;display:flex;flex-direction:column;gap:12px">
+<span style="align-self:flex-start;font-size:12px;font-weight:700;color:#2F4A3C;background:#DCE8DF;padding:5px 10px;border-radius:999px">You're booked</span>
+<span class="fr" style="font-size:32px;font-weight:500;color:#22352B;line-height:1.1">See you Friday, 5 Dec at 11:00 AM.</span>
+<span style="font-size:14px;color:#4B5B52;line-height:1.6">A short intake form and directions are on their way. You can reschedule from the link in your confirmation.</span>
+<div style="background:#FFFFFF;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:13px">
+<span style="font-size:11px;font-weight:700;color:#7A8F82;letter-spacing:.1em">ABHA'S CALENDAR</span>
+<span style="display:flex;justify-content:space-between"><span>10:00 AM</span><span style="color:#7A8F82">Existing client</span></span>
+<span style="display:flex;justify-content:space-between;font-weight:700;background:#EAF2EC;padding:6px 8px;border-radius:8px;margin:0 -8px"><span>11:00 AM</span><span style="color:#2F4A3C">New · Individual</span></span>
+<span style="display:flex;justify-content:space-between"><span>12:30 PM</span><span style="color:#7A8F82">Online session</span></span>
+</div>
+</div>
+<div style="width:240px;flex:none;border-radius:30px;background:#111111;padding:7px;align-self:center">
+<div style="border-radius:24px;overflow:hidden;background-color:#EFE7DD;background-image:radial-gradient(rgba(0,0,0,.035) 1.2px,transparent 1.2px);background-size:14px 14px;font-family:-apple-system,'Helvetica Neue',Inter,sans-serif">
+<div style="padding:11px;background:#F6F5F3;display:flex;align-items:center;gap:8px;border-bottom:1px solid #E2DED7"><span style="width:26px;height:26px;border-radius:50%;background:#2F4A3C;color:#FFFFFF;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">TI</span><span style="font-size:12.5px;font-weight:600">Talk It Out</span></div>
+<div style="padding:10px;display:flex;flex-direction:column;gap:6px;font-size:12px;line-height:1.4">
+<div style="align-self:flex-start;background:#FFFFFF;padding:7px 9px;border-radius:0 8px 8px 8px">Hi Riya, your session with Abha is confirmed for Fri 5 Dec, 11:00 AM.</div>
+<div style="align-self:flex-start;background:#FFFFFF;padding:7px 9px;border-radius:0 8px 8px 8px">We'll remind you the evening before.</div>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { step: 0 }; }
+componentDidMount(){ this.start(); }
+componentWillUnmount(){ clearInterval(this.t); }
+start(){ clearInterval(this.t); this.t = setInterval(() => this.setState({ step: (this.state.step + 1) % 4 }), 3400); }
+renderVals() {
+const st = this.state.step;
+const data = [['01','Found on Google','Built for local search'],['02','Lands on a calm site','Clear, warm, no clutter'],['03','Picks a slot','Live availability'],['04','Booked and reminded','WhatsApp and calendar']];
+const steps = data.map((d, i) => ({ n: d[0], label: d[1], sub: d[2], bg: i === st ? '#FFFFFF' : 'transparent', bd: i === st ? '#4A1080' : 'transparent', nc: i <= st ? '#4A1080' : '#9CA3AF', pick: () => { this.setState({ step: i }); this.start(); } }));
+const days = [['Wed', '3'], ['Thu', '4'], ['Fri', '5'], ['Sat', '6'], ['Mon', '8']].map((d, i) => ({ w: d[0], n: d[1], bg: i === 2 ? '#2F4A3C' : '#FFFFFF', fg: i === 2 ? '#FFFFFF' : '#22352B' }));
+const times = ['9:00 AM', '10:00 AM', '11:00 AM', '12:30 PM', '3:00 PM', '4:00 PM', '5:30 PM', '7:00 PM'].map((t, i) => ({ l: t, bg: i === 2 ? '#DCE8DF' : (i === 1 || i === 5 ? '#EFEDE8' : '#FFFFFF'), fg: i === 1 || i === 5 ? '#A8A39A' : '#22352B', bd: i === 2 ? '#2F4A3C' : '#E7E2D8' }));
+const urls = ['search · therapist for anxiety near me', 'talkitout · home', 'talkitout · book', 'talkitout · booking confirmed'];
+return { steps, stars: [1,2,3,4,5], days, times, url: urls[st], v0: st === 0, v1: st === 1, v2: st === 2, v3: st === 3 };
+}
+}
+</script>
+</body>
+</html>

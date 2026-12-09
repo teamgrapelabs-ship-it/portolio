@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KCC ground booking demo</title>
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@600;700&amp;family=DM+Sans:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.in{animation:in .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes flash{0%{background:#FFF3C4}100%{background:#FFFFFF}}
+.flash{animation:flash 1.8s ease-out both}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.bc{font-family:'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.b{all:unset;cursor:pointer;box-sizing:border-box}
+</style>
+</helmet>
+<div style="width:1280px;height:860px;box-sizing:border-box;padding:44px;background:#F6F3FA;font-family:Inter,system-ui,sans-serif;color:#1C0A30;display:flex;gap:32px">
+
+<div style="width:300px;flex:none;display:flex;flex-direction:column;gap:14px">
+<span style="align-self:flex-start;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:#FFFFFF;border:1px solid #E4DDEE;color:#4A3D5C">Sports · Cricket grounds</span>
+<span style="font-size:22px;font-weight:700;letter-spacing:-.02em">KCC (K-Cube Club)</span>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#A86A00">HOW IT WORKS</span><h2 style="margin:0;font-size:27px;font-weight:700;letter-spacing:-.03em;line-height:1.12">What happens when a team books a ground</h2></div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+<div style="display:flex;gap:12px;padding:9px 12px;border-radius:12px;border:1px solid {{s.bd}};background:{{s.bg}};align-items:center">
+<span class="mono" style="font-size:12px;color:{{s.nc}}">{{s.n}}</span><span style="font-size:14px;font-weight:600">{{s.label}}</span>
+</div>
+</sc-for>
+</div>
+<span style="font-size:13px;line-height:1.5;color:#4A1080;background:#F1EAFB;border-radius:12px;padding:10px 12px">Clickable. Book on the site, then approve or reject as the club.</span>
+<div style="margin-top:auto;background:#FFFFFF;border:1px solid #E9E3F1;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:3px"><sc-for list="{{stars}}" as="x" hint-placeholder-count="5"><svg width="14" height="14" viewBox="0 0 24 24" fill="#D4880A" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.4L12 17.8 5.4 21.8l1.8-7.4L1.5 9.5 9 8.9z"/></svg></sc-for></div>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#1F2937">"Bookings used to run on calls and payment screenshots. Now teams pick a slot and pay on the site, I approve from the dashboard, and refunds sit in their wallet for the next match."</p>
+<div style="display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px;border-radius:50%;background:#F1EAFB;color:#4A1080;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">SW</span><span style="display:flex;flex-direction:column"><span style="font-size:13px;font-weight:700">Sarang Warudkar</span><span style="font-size:12px;color:#6A5F7A">KCC (K-Cube Club)</span></span></div>
+</div>
+</div>
+
+<div style="width:560px;flex:none;background:#F3F1EC;border:1px solid #E9E3F1;border-radius:14px;box-shadow:0 24px 60px rgba(30,40,80,.12);overflow:hidden;display:flex;flex-direction:column;font-family:'DM Sans',Inter,sans-serif">
+<div style="height:40px;flex:none;display:flex;align-items:center;gap:8px;padding:0 14px;background:#FFFFFF;border-bottom:1px solid #EEF0F4">
+<span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span><span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span><span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span>
+<span style="margin-left:8px;flex:1;font-size:12px;color:#6B7280;background:#F3F4F6;border-radius:8px;padding:5px 10px">kcc ground booking · /book</span>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:#172238;color:#FFFFFF">
+<span class="bc" style="font-size:24px;font-weight:700">KCC</span>
+<span style="display:flex;gap:16px;align-items:center;font-size:12px"><span>Grounds</span><span style="font-weight:700">Book</span><span class="{{coinCls}}" style="display:flex;align-items:center;gap:6px;background:rgba(230,185,79,.18);color:#F2CC6E;padding:5px 10px;border-radius:999px;font-weight:700"><span style="width:10px;height:10px;border-radius:50%;background:#E6B94F"></span>{{coinsFmt}} coins</span></span>
+</div>
+
+<sc-if value="{{vSelect}}" hint-placeholder-val="{{ true }}">
+<div class="in" style="flex:1;display:flex;flex-direction:column;min-height:0">
+<div style="flex:1;padding:18px 24px;display:flex;flex-direction:column;gap:12px;background:#FFFFFF;margin:14px 14px 0">
+<div style="display:flex;justify-content:space-between;font-size:11px"><span style="letter-spacing:.2em;font-weight:700;color:#9C7A2B">BOOKING ENGINE</span><span style="display:flex;align-items:center;gap:6px;color:#4B5563"><span style="width:7px;height:7px;border-radius:50%;background:#3BA772"></span>Live availability</span></div>
+<span class="bc" style="font-size:38px;font-weight:700;line-height:.92;color:#172238">Set your<br><span style="color:#E6B94F">match details.</span></span>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<sc-for list="{{grounds}}" as="g" hint-placeholder-count="3">
+<button class="b" onClick="{{g.pick}}" style="display:flex;flex-direction:column;border:2px solid {{g.bd}};background:#FFFFFF">
+<span style="height:52px;background:{{g.c}};position:relative;overflow:hidden"><span style="position:absolute;left:44%;top:8px;width:12%;height:36px;background:#D9C9A0"></span><span style="position:absolute;left:4px;bottom:4px;font-size:8px;font-weight:700;background:#E6B94F;color:#172238;padding:1px 4px">OPEN GROUND</span></span>
+<span class="bc" style="font-size:18px;font-weight:700;color:#172238;padding:4px 8px">{{g.name}}</span>
+</button>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px">
+<div style="display:flex;flex-direction:column;gap:4px"><span style="color:#6B7280">Match date</span><span style="border:1px solid #DDD8CC;background:#FAF8F3;padding:8px 10px;font-weight:700">04/12/2026</span></div>
+<div style="display:flex;flex-direction:column;gap:4px"><span style="color:#6B7280">Duration</span><span style="border:1px solid #DDD8CC;background:#FAF8F3;padding:8px 10px;font-weight:700">2 hours</span></div>
+</div>
+<div style="display:flex;justify-content:space-between;font-size:12px"><span style="font-weight:700">Available slots</span><span style="color:#9C7A2B">Open 06:00 AM to 07:00 PM</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<sc-for list="{{slots}}" as="t" hint-placeholder-count="6">
+<button class="b" onClick="{{t.pick}}" style="padding:9px 10px;font-size:12px;border:1px solid {{t.bd}};background:{{t.bg}};color:{{t.fg}};min-height:36px">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:14px;background:#172238;color:#FFFFFF;padding:14px 24px;margin:0 14px 14px">
+<span style="display:flex;flex-direction:column;flex:1"><span style="font-size:10px;letter-spacing:.14em;color:#AEB6C6">YOUR SELECTION</span><span class="bc" style="font-size:20px;font-weight:700">{{gName}} · {{slotLabel}}</span></span>
+<span style="display:flex;flex-direction:column;align-items:flex-end"><span style="font-size:10px;letter-spacing:.14em;color:#AEB6C6">TOTAL</span><span class="bc" style="font-size:26px;font-weight:700;color:#E6B94F">₹3,000</span></span>
+<button class="b" onClick="{{toPay}}" style="background:#E6B94F;color:#172238;font-weight:700;font-size:14px;padding:12px 16px;min-height:44px">Continue →</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{vPay}}" hint-placeholder-val="{{ false }}">
+<div class="in" style="flex:1;margin:14px;background:#FFFFFF;padding:24px;display:flex;flex-direction:column;gap:14px">
+<span style="font-size:11px;letter-spacing:.2em;font-weight:700;color:#9C7A2B">PAYMENT</span>
+<span class="bc" style="font-size:34px;font-weight:700;color:#172238;line-height:1">{{gName}} · {{slotLabel}}</span>
+<span style="font-size:13px;color:#4B5563">2 hour session on 4 Dec 2026 · Total ₹3,000</span>
+<sc-for list="{{methods}}" as="m" hint-placeholder-count="3">
+<button class="b" onClick="{{m.pick}}" style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border:2px solid {{m.bd}};background:{{m.bg}};font-size:14px;min-height:52px"><span style="font-weight:700">{{m.label}}</span><span style="font-size:12px;color:#6B7280">{{m.note}}</span></button>
+</sc-for>
+<button class="b" onClick="{{pay}}" style="margin-top:auto;text-align:center;background:#172238;color:#FFFFFF;font-weight:700;font-size:15px;padding:16px;min-height:52px">{{payLabel}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{vPending}}" hint-placeholder-val="{{ false }}">
+<div class="in" style="flex:1;margin:14px;background:#FFFFFF;padding:28px;display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+<span style="width:52px;height:52px;border-radius:50%;background:#FFF4D6;display:flex;align-items:center;justify-content:center"><span style="width:18px;height:18px;border-radius:50%;border:3px solid #D9A93A;border-top-color:transparent"></span></span>
+<span class="bc" style="font-size:34px;font-weight:700;color:#172238;line-height:1">Payment received</span>
+<span style="font-size:14px;color:#4B5563;line-height:1.5">{{paidNote}} Waiting for KCC to confirm your slot. You will get a WhatsApp as soon as they do.</span>
+<span class="mono" style="font-size:12px;color:#6B7280">Booking ref KCC-2412-0847</span>
+</div>
+</sc-if>
+
+<sc-if value="{{vApproved}}" hint-placeholder-val="{{ false }}">
+<div class="in" style="flex:1;margin:14px;background:#FFFFFF;padding:28px;display:flex;flex-direction:column;gap:12px">
+<span style="align-self:flex-start;font-size:12px;font-weight:700;color:#145C34;background:#E7F6EE;padding:5px 10px">CONFIRMED</span>
+<span class="bc" style="font-size:40px;font-weight:700;color:#172238;line-height:.95">See you on the pitch.</span>
+<div style="border:1px dashed #C9C2B0;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px"><span style="color:#6B7280">Ground</span><span style="font-weight:700">{{gName}}</span><span style="color:#6B7280">Slot</span><span style="font-weight:700">4 Dec · {{slotLabel}}</span><span style="color:#6B7280">Paid</span><span style="font-weight:700">{{paidShort}}</span></div>
+<span style="font-size:13px;color:#1E7A46">WhatsApp confirmation sent</span>
+<button class="b" onClick="{{reset}}" style="margin-top:auto;text-align:center;border:1px solid #172238;color:#172238;font-weight:700;padding:13px;min-height:44px">Book another match</button>
+</div>
+</sc-if>
+
+<sc-if value="{{vRejected}}" hint-placeholder-val="{{ false }}">
+<div class="in" style="flex:1;margin:14px;background:#FFFFFF;padding:28px;display:flex;flex-direction:column;gap:12px">
+<span style="align-self:flex-start;font-size:12px;font-weight:700;color:#8A1C1C;background:#FDECEC;padding:5px 10px">SLOT NOT AVAILABLE</span>
+<span class="bc" style="font-size:36px;font-weight:700;color:#172238;line-height:.95">Your money is safe in your wallet.</span>
+<div style="background:#172238;color:#FFFFFF;padding:18px;display:flex;justify-content:space-between;align-items:center"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:11px;letter-spacing:.14em;color:#AEB6C6">KCC WALLET</span><span class="bc" style="font-size:32px;font-weight:700;color:#E6B94F">{{coinsFmt}} coins</span></span><span style="font-size:12px;color:#AEB6C6">1 coin = ₹1</span></div>
+<span style="font-size:13px;color:#4B5563">₹3,000 refunded as 3,000 coins. Use them on any ground, any day.</span>
+<button class="b" onClick="{{reset}}" style="margin-top:auto;text-align:center;background:#E6B94F;color:#172238;font-weight:700;padding:14px;min-height:48px">Book again with coins →</button>
+</div>
+</sc-if>
+</div>
+
+<div style="flex:1;min-width:0;background:#FFFFFF;border:1px solid #E9E3F1;border-radius:14px;box-shadow:0 24px 60px rgba(30,40,80,.12);overflow:hidden;display:flex;flex-direction:column">
+<div style="height:40px;flex:none;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid #EEF0F4">
+<span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span><span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span><span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span>
+<span style="font-size:13px;color:#6B7280;margin-left:6px">KCC admin</span>
+</div>
+<div style="padding:14px;display:flex;flex-direction:column;gap:12px;flex:1;min-height:0">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div style="background:#F6F7FA;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column"><span style="font-size:11px;color:#6B7280">Needs action</span><span style="font-size:22px;font-weight:700;color:#B26A00">{{pendingCount}}</span></div>
+<div style="background:#F6F7FA;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column"><span style="font-size:11px;color:#6B7280">Collected today</span><span style="font-size:22px;font-weight:700">{{collected}}</span></div>
+</div>
+<span style="font-size:12px;font-weight:700;color:#4B5563">Bookings · 4 Dec</span>
+<sc-if value="{{hasNew}}" hint-placeholder-val="{{ true }}">
+<div class="flash" style="border:1.5px solid #4A1080;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:700">Rising XI</span><span class="mono" style="font-size:11px;color:#6B7280">{{paidShort}}</span></div>
+<span style="font-size:12px;color:#4B5563">{{gName}} · {{slotLabel}}</span>
+<sc-if value="{{vPending}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;gap:6px"><button class="b" onClick="{{approve}}" style="flex:1;text-align:center;padding:9px 0;border-radius:8px;background:#1E8E4F;color:#FFFFFF;font-size:12px;font-weight:700;min-height:36px">Approve</button><button class="b" onClick="{{reject}}" style="flex:1;text-align:center;padding:8px 0;border-radius:8px;border:1px solid #E7A3A3;color:#A12626;font-size:12px;font-weight:700;min-height:36px">Reject</button></div>
+</sc-if>
+<sc-if value="{{vApproved}}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;font-size:11px;font-weight:700;color:#145C34;background:#E7F6EE;padding:4px 9px;border-radius:999px">Approved</span></sc-if>
+<sc-if value="{{vRejected}}" hint-placeholder-val="{{ false }}"><span style="align-self:flex-start;font-size:11px;font-weight:700;color:#8A1C1C;background:#FDECEC;padding:4px 9px;border-radius:999px">Rejected · 3,000 coins refunded</span></sc-if>
+</div>
+</sc-if>
+<div style="border:1px solid #EEF0F4;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:700">Siliguri Strikers</span><span style="font-size:11px;font-weight:700;color:#145C34">Approved</span></div><span style="font-size:12px;color:#4B5563">KCC B · 06:00 AM to 08:00 AM</span></div>
+<div style="border:1px solid #EEF0F4;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:700">Office League</span><span style="font-size:11px;font-weight:700;color:#145C34">Approved</span></div><span style="font-size:12px;color:#4B5563">KCC C · 05:00 PM to 07:00 PM</span></div>
+<div class="mono" style="margin-top:auto;display:flex;flex-direction:column;gap:6px;font-size:11px;color:#374151;background:#F7F8FA;border-radius:10px;padding:10px 12px;min-height:90px">
+<sc-for list="{{log}}" as="l" hint-placeholder-count="3"><span class="in">{{l}}</span></sc-for>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { phase: 'select', ground: 0, slot: 1, coins: 0, method: 'upi', paidWith: 'upi', log: ['09:40  Office League paid ₹3,000 · UPI', '09:12  Siliguri Strikers paid ₹3,000 · card'] }; }
+add(l){ return [l].concat(this.state.log).slice(0, 4); }
+renderVals() {
+const s = this.state;
+const G = [['KCC A', '#3C8A4E'], ['KCC B', '#5A9A44'], ['KCC C', '#2F7A5A']];
+const T = ['06:00 to 08:00 AM', '08:00 to 10:00 AM', '10:00 AM to 12:00 PM', '12:00 to 02:00 PM', '02:00 to 04:00 PM', '04:00 to 06:00 PM'];
+const ord = { select: s.coins > 0 ? 4 : 0, pay: 1, pending: 2, approved: 2, rejected: 3 }[s.phase];
+const steps = [['01','Pick ground and slot'],['02','Pay online'],['03','Club approves or rejects'],['04','Rejected? Coins to wallet'],['05','Rebook with coins']].map((d, i) => ({ n: d[0], label: d[1], bg: i === ord ? '#FFFFFF' : 'transparent', bd: i === ord ? '#4A1080' : 'transparent', nc: i <= ord ? '#4A1080' : '#9CA3AF' }));
+const canCoins = s.coins >= 3000;
+const M = [['upi', 'UPI', 'GPay, PhonePe, Paytm'], ['card', 'Card', 'Visa, Mastercard, RuPay'], ['coins', 'KCC coins', canCoins ? s.coins.toLocaleString('en-IN') + ' available' : 'Balance 0']];
+const paidShort = s.paidWith === 'coins' ? '3,000 coins' : '₹3,000 · ' + (s.paidWith === 'upi' ? 'UPI' : 'card');
+return {
+steps, stars: [1,2,3,4,5],
+coinsFmt: s.coins.toLocaleString('en-IN'), coinCls: s.coins > 0 ? 'in' : '',
+grounds: G.map((g, i) => ({ name: g[0], c: g[1], bd: i === s.ground ? '#D9A93A' : '#EAE5D8', pick: () => this.setState({ ground: i }) })),
+slots: T.map((t, i) => ({ label: t, bd: i === s.slot ? '#D9A93A' : '#E6E1D5', bg: i === s.slot ? '#FDF1D3' : '#F6F4EF', fg: i === s.slot ? '#7A5A12' : '#374151', pick: () => this.setState({ slot: i }) })),
+gName: G[s.ground][0], slotLabel: T[s.slot],
+methods: M.map((m) => ({ label: m[1], note: m[2], bd: s.method === m[0] ? '#172238' : '#E6E1D5', bg: s.method === m[0] ? '#F6F4EF' : '#FFFFFF', pick: () => { if (m[0] !== 'coins' || canCoins) this.setState({ method: m[0] }); } })),
+payLabel: s.method === 'coins' ? 'Pay with 3,000 coins' : 'Pay ₹3,000',
+paidNote: s.paidWith === 'coins' ? '3,000 coins used.' : '₹3,000 paid.', paidShort,
+vSelect: s.phase === 'select', vPay: s.phase === 'pay', vPending: s.phase === 'pending', vApproved: s.phase === 'approved', vRejected: s.phase === 'rejected', hasNew: ['pending', 'approved', 'rejected'].indexOf(s.phase) >= 0,
+pendingCount: s.phase === 'pending' ? 1 : 0,
+collected: '₹' + (6000 + (s.phase === 'pending' || s.phase === 'approved' ? (s.paidWith === 'coins' ? 0 : 3000) : 0)).toLocaleString('en-IN'),
+log: s.log,
+toPay: () => this.setState({ phase: 'pay', method: canCoins ? 'coins' : 'upi' }),
+pay: () => { const useC = s.method === 'coins'; this.setState({ phase: 'pending', paidWith: s.method, coins: useC ? s.coins - 3000 : s.coins, log: this.add('now    Rising XI paid ' + (useC ? '3,000 coins' : '₹3,000 · ' + s.method.toUpperCase()) + ' · awaiting approval') }); },
+approve: () => this.setState({ phase: 'approved', log: this.add('now    Approved · WhatsApp sent to Rising XI') }),
+reject: () => this.setState({ phase: 'rejected', coins: s.coins + 3000, log: this.add('now    Rejected · 3,000 coins added to wallet') }),
+reset: () => this.setState({ phase: 'select' })
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GrapeLabs portfolio feed (top of portfolio)</title>
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes feed{to{transform:translateY(-50%)}}
+.fd{animation:feed 110s linear infinite}
+.fd:hover{animation-play-state:paused}
+.sc{transition:background .15s}.sc:hover{background:#FFFFFF}
+.pst{transition:transform .2s,box-shadow .2s}.pst:hover{transform:translateY(-2px);box-shadow:0 24px 50px rgba(20,30,70,.12)}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;box-sizing:border-box;background:#F6F3FA;font-family:Inter,'Helvetica Neue',sans-serif;color:#1C0A30;display:flex;flex-direction:column">
+
+<div style="height:66px;flex:none;background:#FFFFFF;border-bottom:1px solid #E9E3F1;display:flex;align-items:center;justify-content:space-between;padding:0 28px">
+<span style="display:flex;align-items:center;gap:12px">
+<img src="assets/343038e63f384890533ab248be6b6a18.svg" alt="GrapeLabs AI" style="height:46px;width:auto;display:block">
+<span style="font-size:12px;font-weight:700;letter-spacing:.1em;color:#4A1080;border:1px solid #DCCBF2;background:#F3ECFB;padding:5px 10px;border-radius:999px">PORTFOLIO</span>
+</span>
+<span style="height:40px;border-radius:20px;background:#F2EEF8;display:flex;align-items:center;padding:0 18px;font-size:14px;color:#6B7280;width:340px">Search a client or industry</span>
+<span style="font-size:14px;font-weight:700;background:#1C0A30;color:#FFFFFF;padding:11px 20px;border-radius:999px">Book a call</span>
+</div>
+
+<div style="flex:1;display:grid;grid-template-columns:300px minmax(0,1fr) 320px;gap:36px;padding:26px 28px 0;min-height:0">
+
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#A86A00;padding:4px 8px">OUR WORK</span>
+<span style="font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1.05;padding:4px 8px">Systems we have built for real businesses</span>
+<span style="font-size:14px;color:#6A5F7A;padding:6px 8px 14px;line-height:1.5">Every post is a real project. Tap one to jump to how it works.</span>
+<span style="font-size:12px;font-weight:700;letter-spacing:.08em;color:#9CA3AF;padding:4px 8px">BY INDUSTRY</span>
+<sc-for list="{{shortcuts}}" as="s" hint-placeholder-count="9"><button class="sc" onClick="{{s.pick}}" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px;font-size:15px;font-weight:{{s.fw}};background:{{s.bg}};box-shadow:{{s.sh}}"><span style="width:10px;height:10px;border-radius:50%;background:{{s.c}}"></span><span style="flex:1">{{s.t}}</span><span style="font-size:12.5px;color:#6A5F7A">{{s.cnt}}</span></button></sc-for>
+</div>
+
+<div style="overflow:hidden;position:relative">
+<div class="fd" style="display:flex;flex-direction:column;gap:18px;animation-name:{{an}}">
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="10">
+<a class="pst" href="{{p.href}}" style="text-decoration:none;color:#1C0A30;background:#FFFFFF;border:1px solid #E9E3F1;border-radius:18px;box-shadow:0 1px 2px rgba(20,30,70,.04);padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;gap:12px;align-items:center">
+<span style="width:{{p.lw}};height:46px;border-radius:12px;background:#FFFFFF;border:1px solid #E9E3F1;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;padding:3px;box-sizing:border-box">
+<sc-if value="{{p.hasLogo}}" hint-placeholder-val="{{ false }}"><img src="{{p.logo}}" alt="{{p.n}} logo" style="width:100%;height:100%;object-fit:contain"></sc-if>
+<sc-if value="{{p.noLogo}}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;font-weight:800;color:#4A1080">{{p.i}}</span></sc-if>
+</span>
+<span style="display:flex;flex-direction:column;flex:1"><span style="font-size:15px;font-weight:700">{{p.n}}</span><span style="font-size:12.5px;color:#6A5F7A">{{p.ind}}</span></span>
+<span style="font-size:12px;font-weight:600;color:#8A5A00;background:#FDF0D9;padding:5px 11px;border-radius:999px">{{p.kind}}</span>
+</div>
+<span style="font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.3">{{p.t}}</span>
+<div style="background:#F6F3FA;border:1px solid #E9E3F1;border-radius:14px;padding:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+<span style="font-size:11px;font-weight:700;letter-spacing:.08em;color:#6B7280;margin-right:4px">HOW IT WORKS</span>
+<sc-for list="{{p.flow}}" as="f" hint-placeholder-count="3"><span style="display:flex;align-items:center;gap:8px"><span style="font-size:13px;font-weight:600;background:#FFFFFF;border:1px solid #E9E3F1;padding:7px 11px;border-radius:10px">{{f.s}}</span><span style="color:#4A1080;font-weight:700;display:{{f.arrow}}">→</span></span></sc-for>
+</div>
+<div style="display:flex;justify-content:flex-end;border-top:1px solid #EEF0F4;padding-top:10px"><span style="font-size:14px;font-weight:700;color:#4A1080">See how it works ↓</span></div>
+</a>
+</sc-for>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="background:#FFFFFF;border:1px solid #E9E3F1;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px">
+<span style="font-size:17px;font-weight:700">What we build</span>
+<sc-for list="{{builds}}" as="b" hint-placeholder-count="4"><span style="display:flex;justify-content:space-between;font-size:14px"><span>{{b.t}}</span><span style="color:#6B7280">{{b.e}}</span></span></sc-for>
+</div>
+<div style="background:#1C0A30;color:#FFFFFF;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<span style="font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2">Want one of these for your business?</span>
+<span style="font-size:13.5px;color:#BBA8D4;line-height:1.5">Tell us what eats your team's week.</span>
+<span style="align-self:flex-start;background:#D4880A;color:#1C0A30;font-weight:700;font-size:14px;padding:11px 18px;border-radius:999px">Book a call</span>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { f: '' }; }
+renderVals() {
+const P = [
+['Babajee Garage', 'BG', 'Automobile · Siliguri', 'WhatsApp bot', 'Customers book a bike service on WhatsApp, any time of day.', ['Customer asks', 'Bot finds a slot', 'Booked'], 'babajee', 'assets/c9d7d68a0d81656700be2cb7241452ba.jpg'],
+['Science Helps', 'SH', 'Education · GCSE and A-Level', 'Lead bot and AI calls', 'Replies to every new student enquiry on WhatsApp, then calls them.', ['Lead comes in', 'AI answers and calls', 'Trial class booked'], 'globalreach', 'assets/dbb11fb392e6bd32670a049c602a60c0.jpg'],
+['Shubh Labh Creations', 'SL', 'D2C and retail · Festive decor', 'Billing app', 'Show an item to the camera and it is added to the bill.', ['Item on camera', 'Matched', 'Bill sent'], 'shubhlabh'],
+['TE Connectivity', 'TE', 'Manufacturing · Electronics', 'Data agent', 'Finds which TE part can replace a competitor’s part, across 15,000+ parts.', ['Reads distributor sites', 'Compares specs', 'Lists the match'], 'te', 'assets/6943bb84f4c57e997a3a3a523b87bd2a.jpg'],
+['Clarks Amer', 'CA', 'Travel and hospitality · Jaipur', 'Concierge system', 'Guests ask on WhatsApp. The right team gets it and closes it.', ['Guest asks on WhatsApp', 'Right team gets it', 'Done, guest notified'], 'hotel', 'assets/2492260a05c3738445cf5de7844a63bc.jpg'],
+['Mor Pankh', 'MP', 'D2C and retail · Devotional products', 'Instagram bot', 'Replies to every price comment with a DM and the product link.', ['Someone comments', 'DM with product', 'Handed to WhatsApp'], 'morpankh', 'assets/a89e54f40171386b8bb9aaff186acf0b.jpg'],
+['Instagram Intelligence', 'IG', 'D2C and retail · Brands', 'Content engine', 'Shows which competitor reels work best and turns them into your own.', ['Tracks competitors', 'Finds the hooks', 'Reel made'], 'instaintel'],
+['Website Nudge Bot', 'NB', 'D2C and retail · Online stores', 'Website bot', 'Spots shoppers who hesitate and helps them buy.', ['Reads behaviour', 'Nudges', 'Added to cart'], 'nudge'],
+['Suvidhaa Aapki', 'SA', 'Travel and hospitality · Tour operator', 'Automation', 'AI reads hotel rate emails and fills in the rates sheet by itself.', ['Hotel emails rates', 'AI reads them', 'Sheet updated'], 'suvidhaa', 'assets/fcc4ae292b6fb6abdd7e99db65b0ee1b.jpg'],
+['Crunchy Cashews', 'CC', 'D2C and retail · Dry fruits', 'Content automation', 'Send one line on Telegram, get a finished blog on the website.', ['Ask on Telegram', 'AI researches and writes', 'Published'], 'yunut', 'assets/72311dd18fa1f740eaa4227cbe73795c.jpg'],
+['Hophead', 'HH', 'D2C and retail · Streetwear', 'Price tracker', 'Tracks competitor prices and launches, and sends changes on WhatsApp.', ['Competitors checked daily', 'Change spotted', 'Report on WhatsApp'], 'maharaja', 'assets/eb2751490c3394d011571d4a95063815.jpg'],
+['Outreach Engine', 'OE', 'Professional services', 'Automation', 'Finds the right leads and sends each one a personal email.', ['Finds leads', 'Researches each', 'Personal emails'], 'outreach'],
+['Speak Up', 'SU', 'Education', 'Automation', 'Turns test answers into a personal report and emails it.', ['Test submitted', 'Pattern found', 'PDF emailed'], 'speakup', 'assets/ee72bbf533e24170a849717cd09a66ff.jpg'],
+['KCC (K-Cube Club)', 'KCC', 'Sports and fitness · Cricket grounds', 'Booking platform', 'Teams book and pay online, the club approves, refunds go to a wallet.', ['Team books and pays', 'Club approves', 'Refund to wallet'], 'kcc'],
+['Talk It Out', 'TI', 'Healthcare · Mental health', 'Website', 'Clients find the practice on Google and book a session online.', ['Found on Google', 'Picks a slot', 'Booked and reminded'], 'talkitout'],
+['CREW', 'CR', 'Sports and fitness · HYROX training', 'App', 'Matches athletes with a training partner at the same level.', ['Profile built', 'Algorithm matches', 'Moves to WhatsApp'], 'crew']
+];
+const IND = { 'All industries': null, 'Travel and hospitality': ['suvidhaa', 'hotel'], 'D2C and retail': ['morpankh', 'shubhlabh', 'yunut', 'maharaja', 'nudge', 'instaintel'], 'Education': ['globalreach', 'speakup'], 'Sports and fitness': ['kcc', 'crew'], 'Manufacturing': ['te'], 'Automobile': ['babajee'], 'Healthcare': ['talkitout'], 'Professional services': ['outreach'] };
+const COL = { 'All industries': '#4A1080', 'Travel and hospitality': '#5AA2E0', 'D2C and retail': '#E0B04A', 'Education': '#E07AA0', 'Sports and fitness': '#4CB782', 'Manufacturing': '#9B6BDB', 'Automobile': '#E07A3F', 'Healthcare': '#3FA7A0', 'Professional services': '#8A7FA0' };
+const f = this.state.f;
+const list = f ? P.filter((p) => IND[f].indexOf(p[6]) >= 0) : P.concat(P);
+const posts = list.map((p) => ({ n: p[0], i: p[1], ind: p[2], kind: p[3], t: p[4], href: '#' + p[6], logo: p[7] || '', hasLogo: !!p[7], noLogo: !p[7], lw: p[7] ? '96px' : '46px', flow: p[5].map((s, k) => ({ s, arrow: k < 2 ? 'inline' : 'none' })) }));
+const shortcuts = Object.keys(IND).map((t) => { const on = (f || 'All industries') === t; return { t, c: COL[t], cnt: IND[t] ? IND[t].length : P.length, fw: on ? 700 : 500, bg: on ? '#FFFFFF' : 'transparent', sh: on ? '0 1px 3px rgba(28,10,48,.08)' : 'none', pick: () => this.setState({ f: t === 'All industries' || f === t ? '' : t }) }; });
+const an = f ? 'none' : 'feed';
+const builds = [['WhatsApp and Instagram bots', 'chat'], ['Automations', 'background'], ['Apps and websites', 'products'], ['Data agents', 'research']].map((b) => ({ t: b[0], e: b[1] }));
+return { posts, shortcuts, builds, an };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 76" width="400" height="76">
+  <line x1="36" y1="14" x2="22" y2="29" stroke="#7c6fd4" stroke-width="1.1" opacity="0.30"/>
+  <line x1="36" y1="14" x2="50" y2="29" stroke="#7c6fd4" stroke-width="1.1" opacity="0.30"/>
+  <line x1="22" y1="29" x2="10" y2="45" stroke="#7c6fd4" stroke-width="1.1" opacity="0.24"/>
+  <line x1="22" y1="29" x2="36" y2="45" stroke="#7c6fd4" stroke-width="1.1" opacity="0.24"/>
+  <line x1="50" y1="29" x2="36" y2="45" stroke="#7c6fd4" stroke-width="1.1" opacity="0.24"/>
+  <line x1="50" y1="29" x2="62" y2="45" stroke="#7c6fd4" stroke-width="1.1" opacity="0.24"/>
+  <line x1="10" y1="45" x2="22" y2="60" stroke="#7c6fd4" stroke-width="1.0" opacity="0.16"/>
+  <line x1="36" y1="45" x2="22" y2="60" stroke="#7c6fd4" stroke-width="1.0" opacity="0.16"/>
+  <line x1="36" y1="45" x2="50" y2="60" stroke="#7c6fd4" stroke-width="1.0" opacity="0.16"/>
+  <line x1="62" y1="45" x2="50" y2="60" stroke="#7c6fd4" stroke-width="1.0" opacity="0.16"/>
+  <line x1="36" y1="5" x2="36" y2="2" stroke="#1e1a38" stroke-width="1.8" stroke-linecap="round" opacity="0.45"/>
+  <path d="M36 2 Q40 -4 46 -8" fill="none" stroke="#1e1a38" stroke-width="1.8" stroke-linecap="round" opacity="0.45"/>
+  <circle cx="36" cy="14" r="9"   fill="#7c6fd4"/>
+  <circle cx="36" cy="14" r="3.6" fill="#c4bcf5"/>
+  <circle cx="22" cy="29" r="7.8" fill="#1e1a38" stroke="#7c6fd4" stroke-width="1.3"/>
+  <circle cx="22" cy="29" r="3.0" fill="#7c6fd4"/>
+  <circle cx="50" cy="29" r="7.8" fill="#1e1a38" stroke="#7c6fd4" stroke-width="1.3"/>
+  <circle cx="50" cy="29" r="3.0" fill="#7c6fd4"/>
+  <circle cx="10" cy="45" r="7.8" fill="#1e1a38" stroke="#7c6fd4" stroke-width="1.3"/>
+  <circle cx="10" cy="45" r="3.0" fill="#7c6fd4"/>
+  <circle cx="36" cy="45" r="7.8" fill="#1e1a38" stroke="#7c6fd4" stroke-width="1.3"/>
+  <circle cx="36" cy="45" r="3.0" fill="#7c6fd4"/>
+  <circle cx="62" cy="45" r="7.8" fill="#1e1a38" stroke="#7c6fd4" stroke-width="1.3"/>
+  <circle cx="62" cy="45" r="3.0" fill="#7c6fd4"/>
+  <circle cx="22" cy="60" r="7.8" fill="#1e1a38" stroke="#534AB7" stroke-width="1.3"/>
+  <circle cx="22" cy="60" r="3.0" fill="#534AB7"/>
+  <circle cx="50" cy="60" r="7.8" fill="#1e1a38" stroke="#534AB7" stroke-width="1.3"/>
+  <circle cx="50" cy="60" r="3.0" fill="#534AB7"/>
+  <text x="84" y="40" font-family="'Inter','Helvetica Neue',Arial,sans-serif" font-size="30" font-weight="500" fill="#0d0b18" letter-spacing="-0.3">GrapeLabs<tspan font-weight="400" fill="#D4880A"> AI</tspan></text>
+  <text x="84" y="60" font-family="'Inter','Helvetica Neue',Arial,sans-serif" font-size="10" font-weight="400" fill="#7c6fd4" letter-spacing="3">ADAPT · CONNECT · SCALE</text>
+</svg>

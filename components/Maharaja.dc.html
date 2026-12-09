@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hophead competitor price tracker demo</title>
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.in{animation:in .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes drawl{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+.drawl{stroke-dasharray:900;animation:drawl 1.8s ease-out both}
+@keyframes pulse{0%,100%{r:5}50%{r:9}}
+.pls{animation:pulse 1.2s infinite}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+</style>
+</helmet>
+<div style="width:1280px;height:860px;box-sizing:border-box;padding:44px;background:#F6F3FA;font-family:Inter,system-ui,sans-serif;color:#1C0A30;display:flex;gap:32px">
+
+<div style="width:300px;flex:none;display:flex;flex-direction:column;gap:14px">
+<span style="align-self:flex-start;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:#FFFFFF;border:1px solid #E4DDEE;color:#4A3D5C">Fashion · Streetwear</span>
+<span style="display:flex;align-items:center;gap:12px"><span style="height:46px;flex:none;padding:4px 8px;box-sizing:border-box;background:#FFFFFF;border:1px solid #E9E3F1;border-radius:10px;display:flex;align-items:center"><img src="assets/eb2751490c3394d011571d4a95063815.jpg" alt="Hophead logo" style="height:36px;max-width:92px;object-fit:contain"></span><span style="font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.1">Hophead</span></span>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#A86A00">HOW IT WORKS</span><h2 style="margin:0;font-size:27px;font-weight:700;letter-spacing:-.03em;line-height:1.12">What happens when a competitor changes a price</h2></div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<button onClick="{{s.pick}}" style="all:unset;cursor:pointer;display:flex;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid {{s.bd}};background:{{s.bg}};min-height:44px;box-sizing:border-box">
+<span class="mono" style="font-size:12px;color:{{s.nc}};padding-top:2px">{{s.n}}</span>
+<span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600">{{s.label}}</span><span style="font-size:12px;color:#6A5F7A">{{s.sub}}</span></span>
+</button>
+</sc-for>
+</div>
+<div style="margin-top:auto;background:#FFFFFF;border:1px solid #E9E3F1;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:3px"><sc-for list="{{stars}}" as="x" hint-placeholder-count="5"><svg width="14" height="14" viewBox="0 0 24 24" fill="#D4880A" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.4L12 17.8 5.4 21.8l1.8-7.4L1.5 9.5 9 8.9z"/></svg></sc-for></div>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#1F2937">"We used to find out about competitor sales from our own customers. Now every price drop and new launch reaches me on WhatsApp the same week, with what it means for us."</p>
+<div style="display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px;border-radius:50%;background:#F1EAFB;color:#4A1080;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">CK</span><span style="display:flex;flex-direction:column"><span style="font-size:13px;font-weight:700">Chirag Kosla</span><span style="font-size:12px;color:#6A5F7A">Hophead</span></span></div>
+</div>
+</div>
+
+<div style="flex:1;min-width:0;position:relative">
+<div style="position:absolute;inset:0;background:#FFFFFF;border:1px solid #E9E3F1;border-radius:14px;box-shadow:0 24px 60px rgba(30,40,80,.12);overflow:hidden;display:flex;flex-direction:column">
+<div style="height:40px;flex:none;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid #EEF0F4">
+<span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span><span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span><span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span>
+<span style="font-size:13px;color:#6B7280;margin-left:6px">Competitor price watch · Streetwear</span>
+<span style="margin-left:auto;font-size:11px;color:#6B7280">Last run 6:00 AM</span>
+</div>
+<div style="flex:1;padding:18px 20px;display:flex;flex-direction:column;gap:14px;min-height:0">
+
+<sc-if value="{{v0}}" hint-placeholder-val="{{ false }}">
+<div class="in" style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:15px;font-weight:700">Sources checked every morning</span>
+<sc-for list="{{sources}}" as="x" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:12px;border:1px solid #EEF0F4;border-radius:12px;padding:11px 14px">
+<span style="width:32px;height:32px;border-radius:8px;background:{{x.c}};flex:none"></span>
+<span style="display:flex;flex-direction:column;flex:1"><span style="font-size:13.5px;font-weight:600">{{x.n}}</span><span style="font-size:12px;color:#6B7280">{{x.m}}</span></span>
+<span class="mono" style="font-size:12px;color:#1E7A46">{{x.s}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{v1}}" hint-placeholder-val="{{ true }}">
+<div class="in" style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:15px;font-weight:700">Today's prices vs last week</span><span style="font-size:11px;color:#6B7280">Selling price, online</span></div>
+<div style="border:1px solid #EEF0F4;border-radius:12px;overflow:hidden;font-size:12.5px">
+<div style="display:grid;grid-template-columns:minmax(0,1.6fr) 1fr 0.8fr 0.8fr 0.7fr;padding:9px 12px;background:#F7F8FA;color:#6B7280;font-weight:600"><span>Product</span><span>Brand</span><span>Last week</span><span>Today</span><span>Change</span></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<div style="display:grid;grid-template-columns:minmax(0,1.6fr) 1fr 0.8fr 0.8fr 0.7fr;padding:10px 12px;border-top:1px solid #EEF0F4;background:{{r.bg}};font-weight:{{r.w}}"><span>{{r.p}}</span><span style="color:#4B5563">{{r.b}}</span><span>{{r.a}}</span><span>{{r.t}}</span><span style="color:{{r.c}};font-weight:700">{{r.d}}</span></div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{v2}}" hint-placeholder-val="{{ false }}">
+<div class="in" style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:10px"><span style="font-size:11px;font-weight:700;color:#FFFFFF;background:#C0392B;padding:4px 9px;border-radius:6px">PRICE DROP</span><span style="font-size:15px;font-weight:700">Drip Theory oversized tee, down 23% in 3 weeks</span></div>
+<div style="border:1px solid #EEF0F4;border-radius:12px;padding:14px">
+<svg viewBox="0 0 600 220" style="width:100%;height:220px" role="img" aria-label="Oversized tee prices over 8 weeks: Drip Theory falls from 1,299 to 999 rupees while Hophead holds at 1,199">
+<line x1="40" y1="20" x2="580" y2="20" stroke="#F1F2F5"/><line x1="40" y1="80" x2="580" y2="80" stroke="#F1F2F5"/><line x1="40" y1="140" x2="580" y2="140" stroke="#F1F2F5"/><line x1="40" y1="200" x2="580" y2="200" stroke="#E5E7EB"/>
+<text x="4" y="24" font-size="11" fill="#9CA3AF" font-family="Inter">₹1,300</text><text x="4" y="84" font-size="11" fill="#9CA3AF" font-family="Inter">₹1,200</text><text x="4" y="144" font-size="11" fill="#9CA3AF" font-family="Inter">₹1,100</text><text x="4" y="204" font-size="11" fill="#9CA3AF" font-family="Inter">₹1,000</text>
+<polyline points="40,81 117,81 194,81 271,81 348,81 425,81 502,81 580,81" fill="none" stroke="#4A1080" stroke-width="3"/>
+<polyline class="drawl" points="40,21 117,21 194,21 271,34 348,92 425,150 502,186 580,200" fill="none" stroke="#C0392B" stroke-width="3"/>
+<circle class="pls" cx="580" cy="200" r="5" fill="#C0392B"/>
+<text x="470" y="72" font-size="12" fill="#4A1080" font-family="Inter" font-weight="600">Hophead ₹1,199</text>
+<text x="456" y="212" font-size="12" fill="#C0392B" font-family="Inter" font-weight="600">Drip Theory ₹999</text>
+</svg>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div style="border:1px solid #FDE2D8;background:#FFF7F3;border-radius:12px;padding:12px;font-size:13px;line-height:1.5"><b>Also moving</b><br>Northside Co. hoodies are 8% off for their winter sale.</div>
+<div style="border:1px solid #E6DAF5;background:#F7F2FD;border-radius:12px;padding:12px;font-size:13px;line-height:1.5"><b>Where it changed</b><br>Their own website first, then Myntra and Ajio two days later.</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{v3}}" hint-placeholder-val="{{ false }}">
+<div class="in" style="display:flex;gap:18px;align-items:flex-start">
+<div style="flex:1;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:15px;font-weight:700">Weekly report · sent Monday 8 AM</span>
+<div style="border:1px solid #EEF0F4;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:9px;font-size:13px;line-height:1.5">
+<span><b>3 changes</b> worth your attention this week</span>
+<span>1. Drip Theory oversized tee down to ₹999</span>
+<span>2. Northside hoodies 8% off this week</span>
+<span>3. New graphic tee drop from Drip Theory at ₹899</span>
+</div>
+</div>
+<div style="width:280px;flex:none;border-radius:30px;background:#111111;padding:7px">
+<div style="border-radius:24px;overflow:hidden;background-color:#EFE7DD;background-image:radial-gradient(rgba(0,0,0,.035) 1.2px,transparent 1.2px);background-size:14px 14px;font-family:-apple-system,'Helvetica Neue',Inter,sans-serif">
+<div style="padding:12px;background:#F6F5F3;display:flex;align-items:center;gap:8px;border-bottom:1px solid #E2DED7"><span style="width:28px;height:28px;border-radius:50%;background:#4A1080;color:#FFFFFF;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center">PW</span><span style="font-size:13px;font-weight:600">Price Watch</span></div>
+<div style="padding:10px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;line-height:1.4">
+<div style="align-self:flex-start;max-width:92%;background:#FFFFFF;padding:7px 9px;border-radius:0 8px 8px 8px">Good morning Chirag. This week: Drip Theory cut oversized tees to ₹999. Northside hoodies 8% off.<br><br>Worth a look: a weekend offer on tees, hold hoodie prices.</div>
+<div style="align-self:flex-start;max-width:92%;background:#FFFFFF;padding:7px 9px;border-radius:0 8px 8px 8px;display:flex;align-items:center;gap:8px"><span style="width:26px;height:30px;background:#C0392B;border-radius:3px;color:#FFFFFF;font-size:8px;font-weight:700;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px;box-sizing:border-box">PDF</span>Weekly_Price_Report.pdf</div>
+<div style="align-self:flex-end;background:#D9FDD3;padding:7px 9px;border-radius:8px 0 8px 8px">Thanks, sharing with sales</div>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { step: 0 }; }
+componentDidMount(){ this.start(); }
+componentWillUnmount(){ clearInterval(this.t); }
+start(){ clearInterval(this.t); this.t = setInterval(() => this.setState({ step: (this.state.step + 1) % 4 }), 3400); }
+renderVals() {
+const st = this.state.step;
+const data = [['01','Watch the market','Websites, marketplaces, Instagram'],['02','Compare every morning','Your price vs theirs'],['03','Flag what changed','Price drops, sales, new launches'],['04','Weekly report on WhatsApp','With what to do about it']];
+const steps = data.map((d, i) => ({ n: d[0], label: d[1], sub: d[2], bg: i === st ? '#FFFFFF' : 'transparent', bd: i === st ? '#4A1080' : 'transparent', nc: i <= st ? '#4A1080' : '#9CA3AF', pick: () => { this.setState({ step: i }); this.start(); } }));
+const sources = [['Competitor websites', '6 streetwear brands', '6 / 6', '#FDE68A'], ['Myntra and Ajio listings', 'Tees, cargos, hoodies', '418 items', '#BFDBFE'], ['Instagram launches', 'New drops and sale posts', '14 posts', '#BBF7D0'], ['Sale and coupon pages', 'Discount codes and banners', '9 offers', '#FBCFE8'], ['Google Shopping', 'Same product across sellers', '120 items', '#DDD6FE']].map((s) => ({ n: s[0], m: s[1], s: s[2], c: s[3] }));
+const R = [
+['Oversized tee', 'Drip Theory', '₹1,299', '₹999', '−23%', '#C0392B', true],
+['Oversized tee', 'Hophead (you)', '₹1,199', '₹1,199', '0%', '#6B7280', false],
+['Cargo pants', 'Street Saint', '₹1,899', '₹1,899', '0%', '#6B7280', false],
+['Hoodie', 'Hophead (you)', '₹2,199', '₹2,199', '0%', '#6B7280', false],
+['Hoodie', 'Northside Co.', '₹2,499', '₹2,299', '−8%', '#C0392B', true],
+['Graphic tee', 'Drip Theory', 'New', '₹899', 'New drop', '#1E7A46', true]
+];
+const rows = R.map((r) => ({ p: r[0], b: r[1], a: r[2], t: r[3], d: r[4], c: r[5], bg: r[6] ? '#FFF8F3' : '#FFFFFF', w: r[6] ? 600 : 400 }));
+return { steps, stars: [1,2,3,4,5], sources, rows, v0: st === 0, v1: st === 1, v2: st === 2, v3: st === 3 };
+}
+}
+</script>
+</body>
+</html>

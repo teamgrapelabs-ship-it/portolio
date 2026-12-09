@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Instagram competitor intelligence demo</title>
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.in{animation:in .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes cap{0%,4%{opacity:0;transform:scale(.9)}8%,30%{opacity:1;transform:none}34%,100%{opacity:0}}
+.cap{opacity:0;animation:cap 6s infinite}
+@keyframes zoom{0%{transform:scale(1)}100%{transform:scale(1.1)}}
+.zoom{animation:zoom 6s ease-in-out infinite alternate}
+@keyframes steam{0%{transform:translateY(0);opacity:.0}30%{opacity:.6}100%{transform:translateY(-26px);opacity:0}}
+.stm{position:absolute;width:3px;height:16px;border-radius:3px;background:rgba(255,255,255,.7);animation:steam 2.4s ease-out infinite}
+@keyframes prog{from{width:0}to{width:100%}}
+.prog{animation:prog 6s linear infinite}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.ig{font-family:-apple-system,'Helvetica Neue',Inter,sans-serif}
+.ol{text-shadow:0 0 2px #000,0 0 2px #000,0 2px 6px rgba(0,0,0,.6)}
+</style>
+</helmet>
+<div style="width:1280px;height:860px;box-sizing:border-box;padding:44px;background:#F6F3FA;font-family:Inter,system-ui,sans-serif;color:#1C0A30;display:flex;gap:32px">
+
+<div style="width:300px;flex:none;display:flex;flex-direction:column;gap:14px">
+<span style="align-self:flex-start;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:#FFFFFF;border:1px solid #E4DDEE;color:#4A3D5C">D2C brands</span>
+<span style="font-size:22px;font-weight:700;letter-spacing:-.02em">Instagram Competitor Intelligence</span>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#A86A00">HOW IT WORKS</span><h2 style="margin:0;font-size:27px;font-weight:700;letter-spacing:-.03em;line-height:1.12">What happens every week</h2></div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+<button onClick="{{s.pick}}" style="all:unset;cursor:pointer;display:flex;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid {{s.bd}};background:{{s.bg}};min-height:44px;box-sizing:border-box;align-items:center">
+<span class="mono" style="font-size:12px;color:{{s.nc}}">{{s.n}}</span><span style="font-size:14px;font-weight:600">{{s.label}}</span>
+</button>
+</sc-for>
+</div>
+<div style="margin-top:auto;background:#FFFFFF;border:1px solid #E9E3F1;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:12px;font-weight:700;color:#6B7280;letter-spacing:.06em">WHAT IT TRACKS</span>
+<span style="font-size:13px;color:#374151;line-height:1.6">Views, likes, comments, shares, saves, engagement rate, watch time, hooks, posting times and active ads, for every competitor, every day.</span>
+</div>
+</div>
+
+<div style="flex:1;min-width:0;position:relative;display:flex;gap:16px">
+<div style="flex:1;min-width:0;background:#FFFFFF;border:1px solid #E9E3F1;border-radius:14px;box-shadow:0 24px 60px rgba(30,40,80,.12);overflow:hidden;display:flex;flex-direction:column">
+<div style="height:40px;flex:none;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid #EEF0F4">
+<span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span><span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span><span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span>
+<span style="font-size:13px;color:#6B7280;margin-left:6px">Competitor intelligence · @brewcraft.in</span>
+</div>
+<div style="display:flex;gap:4px;padding:9px 14px;border-bottom:1px solid #EEF0F4">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><span style="font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:8px;background:{{t.bg}};color:{{t.fg}}">{{t.l}}</span></sc-for>
+</div>
+<div style="flex:1;min-height:0;padding:16px 18px;overflow:hidden">
+
+<sc-if value="{{v0}}" hint-placeholder-val="{{ false }}">
+<div class="in ig" style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;gap:20px;align-items:center;border:1px solid #EFEFEF;border-radius:14px;padding:16px">
+<span style="width:80px;height:80px;border-radius:50%;padding:3px;background:#E1306C;box-sizing:border-box;flex:none"><span style="display:block;width:100%;height:100%;border-radius:50%;background:#6B4630;border:3px solid #FFFFFF;box-sizing:border-box"></span></span>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:17px;font-weight:600;display:flex;align-items:center;gap:6px">brewbliss.in <span style="width:15px;height:15px;border-radius:50%;background:#0095F6;color:#FFFFFF;font-size:9px;display:inline-flex;align-items:center;justify-content:center">✓</span></span>
+<div style="display:flex;gap:22px;font-size:14px"><span><b>412</b> posts</span><span><b>184K</b> followers</span><span><b>210</b> following</span></div>
+<span style="font-size:13px;color:#262626">Café coffee at home. 2 minute instant blends.</span>
+</div>
+</div>
+<span style="font-size:13px;font-weight:700">Tracking 3 competitors</span>
+<sc-for list="{{comps}}" as="c" hint-placeholder-count="3">
+<div style="display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));align-items:center;border:1px solid #EFEFEF;border-radius:12px;padding:10px 14px;font-size:13px">
+<span style="display:flex;align-items:center;gap:10px"><span style="width:30px;height:30px;border-radius:50%;background:{{c.col}};outline:2px solid #E1306C;outline-offset:1px"></span><b>{{c.h}}</b></span>
+<span style="display:flex;flex-direction:column"><span style="font-size:10.5px;color:#737373">Followers</span><b>{{c.f}}</b></span>
+<span style="display:flex;flex-direction:column"><span style="font-size:10.5px;color:#737373">Reels / wk</span><b>{{c.r}}</b></span>
+<span style="display:flex;flex-direction:column"><span style="font-size:10.5px;color:#737373">Avg ER</span><b style="color:#1E7A46">{{c.e}}</b></span>
+<span style="display:flex;flex-direction:column"><span style="font-size:10.5px;color:#737373">30d growth</span><b>{{c.g}}</b></span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{v1}}" hint-placeholder-val="{{ true }}">
+<div class="in" style="display:flex;gap:16px">
+<div style="width:300px;flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px">
+<sc-for list="{{reels}}" as="r" hint-placeholder-count="6">
+<div style="aspect-ratio:9/16;background:{{r.bg}};position:relative;overflow:hidden;outline:{{r.ol}};outline-offset:-3px">
+<span style="position:absolute;left:0;right:0;bottom:0;height:34%;background:{{r.table}}"></span>
+<span style="position:absolute;left:32%;bottom:24%;width:36%;height:26%;border-radius:4px 4px 12px 12px;background:{{r.cup}}"></span>
+<span style="position:absolute;left:64%;bottom:31%;width:12%;height:10%;border:3px solid {{r.cup}};border-left:none;border-radius:0 10px 10px 0"></span>
+<span class="ol" style="position:absolute;left:6px;right:6px;top:22%;color:#FFFFFF;font-size:11px;font-weight:900;line-height:1.1;text-align:center">{{r.hook}}</span>
+<span style="position:absolute;left:5px;bottom:4px;color:#FFFFFF;font-size:10px;font-weight:700;display:flex;align-items:center;gap:3px" class="ol">▶ {{r.v}}</span>
+</div>
+</sc-for>
+</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;font-weight:700;color:#FFFFFF;background:#E1306C;padding:3px 8px;border-radius:6px">TOP PERFORMER · 30 DAYS</span></div>
+<span style="font-size:17px;font-weight:800;line-height:1.2">"Café coffee for ₹249?"</span>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<sc-for list="{{metrics}}" as="m" hint-placeholder-count="6"><div style="background:#F7F8FA;border-radius:10px;padding:9px 10px;display:flex;flex-direction:column;gap:1px"><span style="font-size:10.5px;color:#6B7280">{{m.l}}</span><span style="font-size:17px;font-weight:800">{{m.v}}</span></div></sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:5px;font-size:12px"><div style="display:flex;justify-content:space-between"><span style="color:#6B7280">Average watch</span><b>11.2s of 15s</b></div><div style="height:6px;background:#F1F2F5;border-radius:6px;overflow:hidden"><div style="height:100%;width:75%;background:#E1306C"></div></div></div>
+<span style="font-size:12px;color:#4B5563;line-height:1.5"><b>Top comments:</b> "price?" · "link pls" · "better than my café coffee"</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{v2}}" hint-placeholder-val="{{ false }}">
+<div class="in" style="display:flex;gap:16px">
+<div style="flex:1.3;min-width:0;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:13px;font-weight:700">Hooks ranked by results</span>
+<div style="border:1px solid #EEF0F4;border-radius:12px;overflow:hidden;font-size:12px">
+<div style="display:grid;grid-template-columns:minmax(0,1.6fr) 0.7fr 0.7fr 0.6fr;padding:8px 10px;background:#F7F8FA;color:#6B7280;font-weight:600"><span>Hook pattern</span><span>Avg views</span><span>Avg shares</span><span>ER</span></div>
+<sc-for list="{{hooks}}" as="k" hint-placeholder-count="5"><div style="display:grid;grid-template-columns:minmax(0,1.6fr) 0.7fr 0.7fr 0.6fr;padding:9px 10px;border-top:1px solid #EEF0F4;background:{{k.bg}}"><span style="display:flex;flex-direction:column"><b>{{k.t}}</b><span style="color:#6B7280;font-size:11px">{{k.ex}}</span></span><span>{{k.v}}</span><span>{{k.s}}</span><span style="font-weight:700;color:#1E7A46">{{k.e}}</span></div></sc-for>
+</div>
+<span style="font-size:12px;color:#4B5563">Best time to post: Thu and Sun, 7 to 9 PM · Reels under 15s win 3 to 1</span>
+</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:13px;font-weight:700">Ads running now</span>
+<div style="border:1px solid #EEF0F4;border-radius:12px;overflow:hidden"><div style="height:96px;background:#3B2A20;position:relative"><span style="position:absolute;left:12px;bottom:10px;font-size:15px;font-weight:800;color:#FFFFFF">Buy 2, get 1 free</span></div><div style="padding:8px 10px;font-size:11.5px;display:flex;flex-direction:column;gap:2px"><b>@brewbliss.in · Active 21 days</b><span style="color:#6B7280">Instagram, Facebook · 4 versions running</span></div></div>
+<div style="border:1px solid #EEF0F4;border-radius:12px;overflow:hidden"><div style="height:96px;background:#2E5E4E;position:relative"><span style="position:absolute;left:12px;bottom:10px;font-size:15px;font-weight:800;color:#FFFFFF">Your 4 PM slump, fixed</span></div><div style="padding:8px 10px;font-size:11.5px;display:flex;flex-direction:column;gap:2px"><b>@mornin.coffee · Active 9 days</b><span style="color:#6B7280">Instagram · 2 versions running</span></div></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{v3}}" hint-placeholder-val="{{ false }}">
+<div class="in" style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span style="font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:#FDEAF1;color:#9B1C4C">Based on: price reveal hook, 7.4% ER</span><span style="font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px;background:#F1EAFB;color:#4A1080">Your voice: warm, cheeky, Hinglish</span></div>
+<span style="font-size:19px;font-weight:800">Reel script · 15 seconds</span>
+<sc-for list="{{script}}" as="x" hint-placeholder-count="4">
+<div style="display:grid;grid-template-columns:64px minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:12px;border:1px solid #EEF0F4;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.45">
+<span class="mono" style="color:#4A1080;font-size:11.5px">{{x.t}}</span><span style="font-weight:600">{{x.say}}</span><span style="color:#B45309;font-weight:600">{{x.txt}}</span><span style="color:#6B7280">{{x.shot}}</span>
+</div>
+</sc-for>
+<span style="font-size:12.5px;color:#374151;line-height:1.5"><b>Caption:</b> Café wali coffee, ghar pe, ₹249 mein. Kaun try karega? <span style="color:#4A1080">#instantcoffee #coffeelovers #homecafe</span></span>
+</div>
+</sc-if>
+
+<sc-if value="{{v4}}" hint-placeholder-val="{{ false }}">
+<div class="in" style="display:flex;flex-direction:column;gap:12px">
+<span style="font-size:22px;font-weight:800">Your reel is ready</span>
+<span style="font-size:13.5px;line-height:1.55;color:#4B5563;max-width:360px">Script turned into video with captions, music and your logo. Review it, then post or schedule.</span>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:13px;max-width:360px">
+<span style="display:flex;justify-content:space-between;border-bottom:1px solid #EEF0F4;padding-bottom:8px"><span style="color:#6B7280">Length</span><b>0:15</b></span>
+<span style="display:flex;justify-content:space-between;border-bottom:1px solid #EEF0F4;padding-bottom:8px"><span style="color:#6B7280">Captions</span><b>Burned in</b></span>
+<span style="display:flex;justify-content:space-between"><span style="color:#6B7280">Scheduled for</span><b>Thu, 7:30 PM</b></span>
+</div>
+<div style="display:flex;gap:10px"><span style="padding:12px 18px;border-radius:12px;background:#1C0A30;color:#FFFFFF;font-size:14px;font-weight:700">Schedule post</span><span style="padding:12px 18px;border-radius:12px;border:1px solid #E4DDEE;font-size:14px;font-weight:600">Regenerate</span></div>
+</div>
+</sc-if>
+
+</div>
+</div>
+
+<sc-if value="{{v4}}" hint-placeholder-val="{{ false }}">
+<div class="in ig" style="position:absolute;right:20px;top:60px;width:270px;height:540px;border-radius:36px;background:#000000;padding:7px;box-sizing:border-box;box-shadow:0 30px 70px rgba(0,0,0,.3)">
+<div style="width:100%;height:100%;border-radius:30px;overflow:hidden;position:relative;background:#5A3A26">
+<div class="zoom" style="position:absolute;inset:0;background:#6B4630">
+<span style="position:absolute;left:0;right:0;bottom:0;height:36%;background:#8A5A3C"></span>
+<span style="position:absolute;left:33%;bottom:30%;width:34%;height:22%;border-radius:6px 6px 26px 26px;background:#F4EDE4"></span>
+<span style="position:absolute;left:64%;bottom:36%;width:12%;height:9%;border:5px solid #F4EDE4;border-left:none;border-radius:0 20px 20px 0"></span>
+<span class="stm" style="left:42%;bottom:54%"></span><span class="stm" style="left:50%;bottom:55%;animation-delay:.8s"></span><span class="stm" style="left:58%;bottom:54%;animation-delay:1.6s"></span>
+</div>
+<div style="position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.3)"><div class="prog" style="height:100%;background:#FFFFFF"></div></div>
+<span style="position:absolute;left:14px;top:18px;color:#FFFFFF;font-size:15px;font-weight:700">Reels</span>
+<span class="cap ol" style="position:absolute;left:14px;right:52px;top:34%;text-align:center;font-size:22px;font-weight:900;color:#FFFFFF;animation-delay:0s">Sirf ₹249 mein?</span>
+<span class="cap ol" style="position:absolute;left:14px;right:52px;top:34%;text-align:center;font-size:22px;font-weight:900;color:#FFFFFF;animation-delay:2s">Café wali coffee, ghar pe</span>
+<span class="cap ol" style="position:absolute;left:14px;right:52px;top:34%;text-align:center;font-size:22px;font-weight:900;color:#FFFFFF;animation-delay:4s">Link in bio</span>
+<div style="position:absolute;right:10px;bottom:90px;display:flex;flex-direction:column;gap:14px;align-items:center;color:#FFFFFF;font-size:10.5px;font-weight:600">
+<span style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>0</span>
+<span style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg>0</span>
+<span style="display:flex;flex-direction:column;align-items:center;gap:2px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" aria-hidden="true"><path d="M22 3L11 13M22 3l-7 18-4-8-8-4z"/></svg>Send</span>
+</div>
+<div style="position:absolute;left:12px;right:52px;bottom:22px;display:flex;flex-direction:column;gap:6px;color:#FFFFFF">
+<span style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600"><span style="width:24px;height:24px;border-radius:50%;background:#C8553D"></span>yourbrand <span style="border:1px solid rgba(255,255,255,.7);border-radius:6px;padding:1px 7px;font-size:11px">Follow</span></span>
+<span style="font-size:11.5px">Café wali coffee, ghar pe, ₹249 mein...</span>
+<span style="font-size:10.5px;opacity:.85">♫ Original audio · yourbrand</span>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { step: 0 }; }
+componentDidMount(){ this.start(); }
+componentWillUnmount(){ clearInterval(this.t); }
+start(){ clearInterval(this.t); this.t = setInterval(() => this.setState({ step: (this.state.step + 1) % 5 }), 3600); }
+renderVals() {
+const st = this.state.step;
+const data = [['01','Track competitor accounts'],['02','Scrape their top reels'],['03','Find hooks, ads, timing'],['04','Script in your voice'],['05','Video made, ready to post']];
+const steps = data.map((d, i) => ({ n: d[0], label: d[1], bg: i === st ? '#FFFFFF' : 'transparent', bd: i === st ? '#4A1080' : 'transparent', nc: i <= st ? '#4A1080' : '#9CA3AF', pick: () => { this.setState({ step: i }); this.start(); } }));
+const tabs = ['Competitors', 'Top reels', 'Hooks and ads', 'Script', 'Video'].map((l, i) => ({ l, bg: i === st ? '#1C0A30' : 'transparent', fg: i === st ? '#FFFFFF' : '#6B7280' }));
+const comps = [
+{ h: '@brewbliss.in', f: '184K', r: '6', e: '4.8%', g: '+6.1%', col: '#6B4630' },
+{ h: '@thechaiproject', f: '96K', r: '4', e: '3.1%', g: '+1.4%', col: '#C8553D' },
+{ h: '@mornin.coffee', f: '62K', r: '9', e: '6.2%', g: '+11.8%', col: '#2E5E4E' }
+];
+const R = [
+['Café coffee for ₹249?', '1.2M', '#6B4630', '#8A5A3C', '#F4EDE4', true],
+['POV: your 4 PM slump', '860K', '#2E5E4E', '#3E7A64', '#F4EDE4', false],
+['Barista vs my kitchen', '540K', '#8C5A3C', '#A9744F', '#FFFFFF', false],
+['Stop buying this', '410K', '#C8553D', '#A8432F', '#F6E3C8', false],
+['3 ingredient cold brew', '322K', '#3B2A20', '#5A4030', '#E8D9C4', false],
+['Rating every café in Delhi', '298K', '#4A3B6B', '#5D4D85', '#F4EDE4', false]
+];
+const reels = R.map((r) => ({ hook: r[0], v: r[1], bg: r[2], table: r[3], cup: r[4], ol: r[5] ? '3px solid #E1306C' : 'none' }));
+const metrics = [['Views', '1.2M'], ['Likes', '48.3K'], ['Comments', '1,912'], ['Shares', '6,240'], ['Saves', '9,870'], ['Engagement', '7.4%']].map((m) => ({ l: m[0], v: m[1] }));
+const hooks = [
+['Price reveal in 2 seconds', '"Café coffee for ₹249?"', '720K', '4.1K', '7.4%', '#FFF6FA'],
+['POV moment', '"POV: your 4 PM slump"', '510K', '2.9K', '6.9%', '#FFFFFF'],
+['Before vs after', '"Barista vs my kitchen"', '380K', '1.8K', '5.2%', '#FFFFFF'],
+['Contrarian warning', '"Stop buying this"', '290K', '2.2K', '4.6%', '#FFFFFF'],
+['Ranking list', '"Rating every café"', '240K', '1.1K', '3.9%', '#FFFFFF']
+].map((k) => ({ t: k[0], ex: k[1], v: k[2], s: k[3], e: k[4], bg: k[5] }));
+const script = [
+{ t: '0 to 2s', say: '"Sirf ₹249 mein?"', txt: 'SIRF ₹249?', shot: 'Close pour shot, price pops in' },
+{ t: '2 to 7s', say: 'Café wali coffee, ab ghar pe. 2 minute mein.', txt: '2 MIN. NO MACHINE.', shot: 'Hands, mug, steam' },
+{ t: '7 to 12s', say: 'No machine. No mess. Just stir.', txt: 'JUST STIR', shot: '3 quick cuts' },
+{ t: '12 to 15s', say: 'Link in bio. Thank us at 4 PM.', txt: 'LINK IN BIO', shot: 'Pack shot, logo' }
+];
+return { steps, tabs, comps, reels, metrics, hooks, script, v0: st === 0, v1: st === 1, v2: st === 2, v3: st === 3, v4: st === 4 };
+}
+}
+</script>
+</body>
+</html>

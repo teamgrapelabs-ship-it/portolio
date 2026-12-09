@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TE Connectivity cross finder demo</title>
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Roboto:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.in{animation:in .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes scan{0%{top:0}100%{top:100%}}
+.scan{position:absolute;left:0;right:0;height:2px;background:#4A1080;box-shadow:0 0 12px #4A1080;animation:scan 1.6s linear infinite}
+@keyframes tick{to{transform:translateY(-50%)}}
+.tk{animation:tick 9s linear infinite}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.rb{font-family:Roboto,Arial,sans-serif}
+</style>
+</helmet>
+<div style="width:1280px;height:860px;box-sizing:border-box;padding:44px;background:#F6F3FA;font-family:Inter,system-ui,sans-serif;color:#1C0A30;display:flex;gap:32px">
+
+<div style="width:300px;flex:none;display:flex;flex-direction:column;gap:14px">
+<span style="align-self:flex-start;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:#FFFFFF;border:1px solid #E4DDEE;color:#4A3D5C">Manufacturing · Connectors</span>
+<span style="display:flex;align-items:center;gap:12px"><span style="height:46px;flex:none;padding:4px 8px;box-sizing:border-box;background:#FFFFFF;border:1px solid #E9E3F1;border-radius:10px;display:flex;align-items:center"><img src="assets/6943bb84f4c57e997a3a3a523b87bd2a.jpg" alt="TE Connectivity logo" style="height:36px;max-width:92px;object-fit:contain"></span><span style="font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.1">TE Connectivity</span></span>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#A86A00">HOW IT WORKS</span><h2 style="margin:0;font-size:27px;font-weight:700;letter-spacing:-.03em;line-height:1.12">What happens when you search a part</h2></div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<button onClick="{{s.pick}}" style="all:unset;cursor:pointer;display:flex;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid {{s.bd}};background:{{s.bg}};min-height:44px;box-sizing:border-box">
+<span class="mono" style="font-size:12px;color:{{s.nc}};padding-top:2px">{{s.n}}</span>
+<span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600">{{s.label}}</span><span style="font-size:12px;color:#6A5F7A">{{s.sub}}</span></span>
+</button>
+</sc-for>
+</div>
+<div style="margin-top:auto;background:#FFFFFF;border:1px solid #E9E3F1;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:3px"><sc-for list="{{stars}}" as="x" hint-placeholder-count="5"><svg width="14" height="14" viewBox="0 0 24 24" fill="#D4880A" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.4L12 17.8 5.4 21.8l1.8-7.4L1.5 9.5 9 8.9z"/></svg></sc-for></div>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#1F2937">"Finding crosses meant engineers reading datasheets one at a time. Now the agents pull every competitor part with its specs and show us our closest match, with the differences called out."</p>
+<div style="display:flex;align-items:center;gap:10px"><span style="width:34px;height:34px;border-radius:50%;background:#F1EAFB;color:#4A1080;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center">RK</span><span style="display:flex;flex-direction:column"><span style="font-size:13px;font-weight:700">Rishav Kanodia</span><span style="font-size:12px;color:#6A5F7A">TE Connectivity</span></span></div>
+</div>
+</div>
+
+<div style="flex:1;position:relative">
+
+<div class="rb" style="position:absolute;left:0;top:0;width:540px;height:470px;background:#FFFFFF;border:1px solid #E9E3F1;border-radius:14px;box-shadow:0 24px 60px rgba(30,40,80,.12);overflow:hidden;display:flex;flex-direction:column">
+<div style="height:38px;flex:none;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid #EEF0F4;font-family:Inter,sans-serif">
+<span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span><span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span><span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span>
+<span style="margin-left:6px;flex:1;font-size:11px;color:#6B7280;background:#F3F4F6;border-radius:8px;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">digikey.com/en/products/detail/amphenol-icc-fci/86094647113755ELF</span>
+<span style="font-size:10px;font-weight:700;color:#FFFFFF;background:#4A1080;padding:3px 7px;border-radius:6px">CRAWLER</span>
+</div>
+<div style="padding:10px 16px;display:flex;gap:10px;align-items:center;border-bottom:1px solid #EEEEEE">
+<span style="flex:1;height:30px;border:1px solid #CFCFCF;background:#F4F5F7;display:flex;align-items:center;padding:0 10px;font-size:12px;color:#777777">Enter keyword or part #</span>
+<span style="width:34px;height:30px;background:#D9442E"></span>
+</div>
+<div style="background:#4A12B8;color:#FFFFFF;font-size:11px;text-align:center;padding:5px">ATTENTION: Due to high order volume, orders may need an extra business day.</div>
+<div style="padding:8px 16px;font-size:11px;color:#333333"><b>Product Index</b> › <b>Connectors, Interconnects</b> › <b>Backplane Connectors</b> › <b>DIN 41612</b> › Amphenol ICC (FCI) 86094647113755ELF</div>
+<div style="display:flex;gap:16px;padding:6px 16px 10px;position:relative">
+<div style="width:130px;height:110px;flex:none;position:relative;display:flex;align-items:center;justify-content:center">
+<div style="width:118px;height:22px;background:#9AA0A6;transform:rotate(-38deg);border-radius:2px;position:relative;box-shadow:inset 0 -6px 0 #7C8288"><span style="position:absolute;left:4px;right:4px;bottom:-14px;height:14px;background:repeating-linear-gradient(90deg,#B7BBC0 0 2px,transparent 2px 6px)"></span><span style="position:absolute;left:6px;right:6px;top:4px;height:6px;background:repeating-linear-gradient(90deg,#C9A44A 0 3px,transparent 3px 6px)"></span></div>
+</div>
+<div style="flex:1;display:grid;grid-template-columns:110px minmax(0,1fr);row-gap:5px;column-gap:10px;font-size:11.5px">
+<span style="grid-column:1 / span 2;font-size:16px;font-weight:700;margin-bottom:4px">86094647113755ELF</span>
+<span style="font-weight:700;text-align:right">Manufacturer</span><span style="color:#4A1080">Amphenol ICC (FCI)</span>
+<span style="font-weight:700;text-align:right">Description</span><span>CONN DIN HDR 96POS</span>
+<span style="font-weight:700;text-align:right">Detailed</span><span>96 Position Din Connector Header, Male Pins Gold Through Hole, Right Angle</span>
+<span style="font-weight:700;text-align:right">Datasheet</span><span style="color:#4A1080">Datasheet (PDF)</span>
+</div>
+</div>
+<div style="margin:0 16px;border:1px solid #DDDDDD;flex:1;min-height:0;position:relative;overflow:hidden">
+<div style="padding:7px 10px;font-size:13px;font-weight:700;border-bottom:1px solid #DDDDDD">Product Attributes</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;font-size:11px">
+<sc-for list="{{attrs}}" as="a" hint-placeholder-count="8">
+<span style="padding:6px 10px;font-weight:700;background:{{a.bg}}">{{a.k}}</span><span style="padding:6px 10px;background:{{a.bg}}">{{a.v}}</span>
+</sc-for>
+</div>
+<sc-if value="{{scanning}}" hint-placeholder-val="{{ false }}"><span class="scan"></span></sc-if>
+</div>
+<div style="height:12px"></div>
+</div>
+
+<div style="position:absolute;right:0;top:0;width:296px;background:#0F172A;color:#E5E7EB;border-radius:14px;box-shadow:0 24px 60px rgba(30,40,80,.2);padding:14px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:700">Scraping agent</span><span style="font-size:11px;color:#4ADE80">● running</span></div>
+<div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:#94A3B8">Parts collected</span><span class="mono" style="font-weight:600">{{collected}} / 15,000+</span></div>
+<div style="height:6px;background:#1E293B;border-radius:6px;overflow:hidden"><div style="height:100%;width:{{pct}};background:#4ADE80;transition:width .8s"></div></div>
+<div style="height:96px;overflow:hidden;border-top:1px solid #1E293B;padding-top:6px">
+<div class="tk mono" style="display:flex;flex-direction:column;gap:6px;font-size:10.5px;color:#CBD5E1">
+<span>✓ 86094647113755ELF · Amphenol · 96 pos</span><span>✓ 86093647113755ELF · Amphenol · 64 pos</span><span>✓ 09031966921 · HARTING · 96 pos</span><span>✓ DIN-096CPC-SR1 · Molex · 96 pos</span><span>✓ 8457-9600-JL · 3M · 96 pos</span><span>✓ 86094647113755ELF · Amphenol · 96 pos</span><span>✓ 86093647113755ELF · Amphenol · 64 pos</span><span>✓ 09031966921 · HARTING · 96 pos</span><span>✓ DIN-096CPC-SR1 · Molex · 96 pos</span><span>✓ 8457-9600-JL · 3M · 96 pos</span>
+</div>
+</div>
+</div>
+
+<sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
+<div class="in" style="position:absolute;right:0;top:206px;width:296px;background:#FFFFFF;border:1px solid #DCCBF2;border-radius:14px;box-shadow:0 24px 60px rgba(74,16,128,.16);padding:14px;display:flex;flex-direction:column;gap:9px">
+<div style="display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A1080" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5 13.8 11.3 12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg><span style="font-size:13px;font-weight:700;color:#4A1080">Features extracted</span></div>
+<span style="font-size:11px;color:#6B7280">From the page text and the datasheet drawing</span>
+<div class="mono" style="display:grid;grid-template-columns:100px minmax(0,1fr);row-gap:6px;column-gap:8px;font-size:11px">
+<span style="color:#6B7280">positions</span><span>96 (3 rows × 32)</span>
+<span style="color:#6B7280">pitch</span><span>2.54 mm</span>
+<span style="color:#6B7280">style / class</span><span>C / 2</span>
+<span style="color:#6B7280">mounting</span><span>Through hole, R/A</span>
+<span style="color:#6B7280">termination</span><span>Solder</span>
+<span style="color:#6B7280">finish</span><span>Gold</span>
+<span style="color:#6B7280">gender</span><span>Male pins</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{s2}}" hint-placeholder-val="{{ true }}">
+<div class="in" style="position:absolute;left:0;bottom:0;width:860px;height:284px;background:#FFFFFF;border:1px solid #E9E3F1;border-radius:14px;box-shadow:0 30px 70px rgba(30,40,80,.18);overflow:hidden;display:flex;flex-direction:column">
+<div style="height:40px;flex:none;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid #EEF0F4">
+<span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span><span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span><span style="width:10px;height:10px;border-radius:50%;background:#E1E4EA"></span>
+<span style="font-size:13px;font-weight:600;margin-left:6px">{{d2title}}</span>
+<span style="margin-left:auto;font-size:11px;color:#6B7280">Part numbers masked for client privacy</span>
+</div>
+<sc-if value="{{v2}}" hint-placeholder-val="{{ true }}">
+<div style="padding:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+<sc-for list="{{cands}}" as="c" hint-placeholder-count="3">
+<div style="border:1.5px solid {{c.bd}};border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="mono" style="font-size:12px;font-weight:600">{{c.pn}}</span><span style="font-size:18px;font-weight:700;color:{{c.sc}}">{{c.score}}</span></div>
+<span style="font-size:12px;color:#4B5563">{{c.desc}}</span>
+<div style="display:flex;flex-wrap:wrap;gap:4px"><sc-for list="{{c.tags}}" as="t" hint-placeholder-count="4"><span style="font-size:10.5px;font-weight:600;padding:3px 7px;border-radius:999px;background:{{t.bg}};color:{{t.fg}}">{{t.l}}</span></sc-for></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{v3}}" hint-placeholder-val="{{ false }}">
+<div class="in" style="font-size:12px">
+<div style="display:grid;grid-template-columns:1.5fr 1fr 1.2fr 0.6fr 1.8fr 0.8fr;background:#F7F8FA;color:#6B7280;font-weight:600;border-bottom:1px solid #E5E7EB"><span style="padding:8px 12px">Competitor part</span><span style="padding:8px">Brand</span><span style="padding:8px">Best TE match</span><span style="padding:8px">Score</span><span style="padding:8px">Differences</span><span style="padding:8px">Status</span></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+<div style="display:grid;grid-template-columns:1.5fr 1fr 1.2fr 0.6fr 1.8fr 0.8fr;border-bottom:1px solid #EEF0F4;align-items:center"><span class="mono" style="padding:9px 12px;font-size:11px">{{r.p}}</span><span style="padding:9px 8px">{{r.b}}</span><span class="mono" style="padding:9px 8px;font-size:11px">{{r.te}}</span><span style="padding:9px 8px;font-weight:700;color:{{r.c}}">{{r.s}}</span><span style="padding:9px 8px;color:#4B5563">{{r.d}}</span><span style="padding:9px 8px"><span style="font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:{{r.sbg}};color:{{r.sfg}}">{{r.st}}</span></span></div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { step: 0 }; }
+componentDidMount(){ this.start(); }
+componentWillUnmount(){ clearInterval(this.t); }
+start(){ clearInterval(this.t); this.t = setInterval(() => this.setState({ step: (this.state.step + 1) % 4 }), 3400); }
+renderVals() {
+const st = this.state.step;
+const data = [['01','Crawl distributor catalogs','Every part, every category'],['02','Read specs and datasheets','Text and drawings together'],['03','Match to TE portfolio','Closest drop-in, scored'],['04','Cross list ready','Differences called out']];
+const steps = data.map((d, i) => ({ n: d[0], label: d[1], sub: d[2], bg: i === st ? '#FFFFFF' : 'transparent', bd: i === st ? '#4A1080' : 'transparent', nc: i <= st ? '#4A1080' : '#9CA3AF', pick: () => { this.setState({ step: i }); this.start(); } }));
+const hlOn = st >= 1;
+const attrs = [['Category','Backplane, DIN 41612'],['Style','C'],['Series','8609'],['Level, Class','2'],['Packaging','Tray'],['Mounting Type','Through Hole, Right Angle'],['Part Status','Active'],['Termination','Solder'],['Positions','96'],['Contact Finish','Gold']].map((a, i) => ({ k: a[0], v: a[1], bg: hlOn && [1,3,5,7,8,9].indexOf(i) >= 0 ? '#FFF3B0' : (Math.floor(i / 2) % 2 === 0 ? '#EEF0F3' : '#FFFFFF') }));
+const ok = (l) => ({ l, bg: '#E7F6EE', fg: '#145C34' });
+const diff = (l) => ({ l, bg: '#FFF4E0', fg: '#8A5300' });
+const cands = [
+{ pn: 'TE ••••••-5', score: '98%', sc: '#1E7A46', bd: '#4A1080', desc: 'DIN 41612 Type C, 96 pos, R/A, through hole', tags: [ok('96 pos'), ok('2.54 mm'), ok('Class 2'), diff('Gold flash')] },
+{ pn: 'TE ••••••-1', score: '91%', sc: '#1E7A46', bd: '#E9E3F1', desc: 'DIN 41612 Type C, 96 pos, R/A, press-fit', tags: [ok('96 pos'), ok('Class 2'), diff('Press-fit'), ok('Gold')] },
+{ pn: 'TE ••••••-2', score: '84%', sc: '#B26A00', bd: '#E9E3F1', desc: 'DIN 41612 Type C, 96 pos, vertical', tags: [ok('96 pos'), diff('Vertical'), diff('Class 3'), ok('Solder')] }
+];
+const rows = [
+{ p: '86094647113755ELF', b: 'Amphenol', te: 'TE ••••••-5', s: '98%', c: '#1E7A46', d: 'Finish: gold flash vs gold', st: 'Drop-in', sbg: '#E7F6EE', sfg: '#145C34' },
+{ p: '09031966921', b: 'HARTING', te: 'TE ••••••-5', s: '97%', c: '#1E7A46', d: 'None that matter', st: 'Drop-in', sbg: '#E7F6EE', sfg: '#145C34' },
+{ p: 'DIN-096CPC-SR1', b: 'Molex', te: 'TE ••••••-1', s: '90%', c: '#1E7A46', d: 'Termination: press-fit', st: 'Review', sbg: '#FFF4E0', sfg: '#8A5300' },
+{ p: '8457-9600-JL', b: '3M', te: 'TE ••••••-2', s: '82%', c: '#B26A00', d: 'Mounting, class', st: 'Review', sbg: '#FFF4E0', sfg: '#8A5300' }
+];
+const counts = ['4,210', '9,480', '12,846', '15,320'];
+const pcts = ['28%', '62%', '84%', '100%'];
+return { steps, stars: [1,2,3,4,5], attrs, cands, rows, s1: st >= 1, s2: st >= 2, v2: st === 2, v3: st === 3, scanning: st === 1,
+collected: counts[st], pct: pcts[st], d2title: st === 3 ? 'Cross reference list · 15,320 parts' : 'Matching against TE portfolio' };
+}
+}
+</script>
+</body>
+</html>

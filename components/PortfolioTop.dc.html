@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GrapeLabs portfolio top: work feed and numbers</title>
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+.tg{border:0;font-family:inherit;cursor:pointer;font-size:14px;font-weight:700;padding:10px 18px;border-radius:999px;display:flex;align-items:center;gap:8px;transition:background .2s,color .2s}
+.w3r{width:440px;box-sizing:border-box;background:#FFFFFF;padding:30px 30px 34px;display:flex;flex-direction:column;gap:10px;box-shadow:0 30px 60px rgba(28,10,48,.12);transition:transform .9s cubic-bezier(.2,.8,.2,1);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
+.w3l{display:flex;align-items:baseline;gap:8px;font-size:14.5px;color:#1C0A30;font-variant-numeric:tabular-nums}
+.w3dots{flex:1;border-bottom:2px dotted #D9D0E6;transform:translateY(-4px)}
+.w3d{border-top:2px dashed #E2DAEC;margin:8px 0}
+.w3t{font-family:inherit;cursor:pointer;border:1.5px solid;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;transition:background .15s}
+.w3fx::-webkit-scrollbar{width:5px}.w3fx::-webkit-scrollbar-thumb{background:#DCD3E8;border-radius:3px}
+.w3o{font-family:inherit;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border:1.5px solid;border-radius:12px;padding:12px 14px;font-size:15px;font-weight:600;text-align:left;transition:background .2s}
+.w3o:hover{border-color:#4A1080!important}
+.w3n{border:0;font-family:inherit;cursor:pointer;align-self:flex-start;background:#1C0A30;color:#FFFFFF;font-weight:700;font-size:14px;padding:11px 18px;border-radius:999px}
+.w3h{font-size:11px;font-weight:700;letter-spacing:.12em;color:#A86A00;margin-top:4px}
+</style>
+</helmet>
+<div style="width:1440px;height:900px;position:relative;overflow:hidden;background:#F6F3FA;font-family:Inter,'Helvetica Neue',sans-serif;color:#1C0A30">
+
+<sc-if value="{{isWork}}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0"><dc-import name="FeedTop" hint-size="1440px,900px"></dc-import></div></sc-if>
+
+<div style="position:absolute;top:0;left:0;right:0;height:66px;z-index:5;box-sizing:border-box;background:#FFFFFF;border-bottom:1px solid #E9E3F1;display:flex;align-items:center;justify-content:space-between;padding:0 28px">
+<span style="display:flex;align-items:center;gap:12px;width:340px">
+<img src="assets/343038e63f384890533ab248be6b6a18.svg" alt="GrapeLabs AI" style="height:46px;width:auto;display:block">
+<span style="font-size:12px;font-weight:700;letter-spacing:.1em;color:#4A1080;border:1px solid #DCCBF2;background:#F3ECFB;padding:5px 10px;border-radius:999px">PORTFOLIO</span>
+</span>
+<span style="display:flex;background:#F2EEF8;border:1px solid #E9E3F1;border-radius:999px;padding:4px;gap:2px">
+<button class="tg" onClick="{{toWork}}" style="background:{{wBg}};color:{{wFg}}">Our work</button>
+<button class="tg" onClick="{{toNum}}" style="background:{{nBg}};color:{{nFg}}"><span style="width:8px;height:8px;border-radius:50%;background:{{nDot}}"></span>Let’s talk numbers</button>
+</span>
+<span style="width:340px;display:flex;justify-content:flex-end"><span style="font-size:14px;font-weight:700;background:#1C0A30;color:#FFFFFF;padding:11px 20px;border-radius:999px">Book a call</span></span>
+</div>
+
+<sc-if value="{{isNum}}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;top:66px;left:0;right:0;bottom:0">
+<div style="height:100%;box-sizing:border-box;display:grid;grid-template-columns:360px 1fr 360px;gap:36px;padding:28px 36px 0">
+<div style="display:flex;flex-direction:column;gap:8px;padding-top:12px;min-height:0">
+<span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#A86A00">GRAPELABS WRAPPED</span>
+<span style="font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1.02">Our 2026 receipt</span>
+<span style="font-size:14px;color:#6A5F7A;line-height:1.5;padding:6px 0 10px">Everything our systems handed back to the businesses we work with this year, added up.</span>
+
+<div style="background:#FFFFFF;border:1px solid #E9E3F1;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;margin-bottom:24px">
+<span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#4A1080">WHAT EATS YOUR TEAM’S WEEK?</span>
+<span style="font-size:13.5px;color:#6A5F7A;margin-top:-4px">Tap everything you still do by hand.</span>
+<span style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{tasks}}" as="t" hint-placeholder-count="9"><button class="w3t" onClick="{{t.pick}}" style="background:{{t.bg}};color:{{t.fg}};border-color:{{t.bd}}">{{t.l}}</button></sc-for>
+</span>
+<span style="border-top:1px dashed #E2DAEC;margin:4px 0 0"></span>
+<span style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#A86A00">WHAT WE’D BUILD YOU</span><span style="font-size:12px;color:#6A5F7A">{{fixCount}}</span></span>
+<div class="w3fx" style="display:flex;flex-direction:column;gap:7px;overflow-y:auto;flex:1;min-height:0">
+<sc-if value="{{noFix}}" hint-placeholder-val="{{ false }}"><span style="font-size:13.5px;color:#6A5F7A;line-height:1.45">Pick a task above and we’ll show you the system that takes it off your plate.</span></sc-if>
+<sc-for list="{{fixes}}" as="f" hint-placeholder-count="2"><span style="background:#F6F3FA;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:700">{{f.s}}</span><span style="font-size:12.5px;color:#4A1080;font-weight:600">{{f.ba}}</span></span></sc-for>
+</div>
+<sc-if value="{{hasFix}}" hint-placeholder-val="{{ true }}"><span style="font-size:12.5px;color:#4A3D5C;line-height:1.4">Most systems like these pay for themselves in under 3 months. <b style="color:#4A1080">Book a call to see them running.</b></span></sc-if>
+</div>
+</div>
+
+<div style="display:flex;justify-content:center;overflow:hidden">
+<div class="w3r" style="transform:translateY({{ty}})">
+<span style="text-align:center;font-size:13px;font-weight:800;letter-spacing:.2em">GRAPELABS AI</span>
+<span style="text-align:center;font-size:12px;color:#6A5F7A;letter-spacing:.08em;margin-top:4px">2026 WRAPPED · RECEIPT No. 0016</span>
+<span class="w3d"></span>
+<span class="w3h">WHAT WE BUILT</span>
+<sc-for list="{{lines1}}" as="l" hint-placeholder-count="3"><span class="w3l"><span>{{l.a}}</span><span class="w3dots"></span><b>{{l.b}}</b></span></sc-for>
+<span class="w3h">WHAT IT DOES EVERY MONTH</span>
+<sc-for list="{{lines2}}" as="l" hint-placeholder-count="6"><span class="w3l"><span>{{l.a}}</span><span class="w3dots"></span><b>{{l.b}}</b></span></sc-for>
+<span class="w3d"></span>
+<span class="w3l" style="font-size:15px"><span style="font-weight:800">VALUE A YEAR</span><span class="w3dots"></span><span style="font-size:28px;font-weight:800;color:#4A1080">~₹{{yr}}L</span></span>
+<span class="w3d"></span>
+<span style="font-size:11.5px;color:#6A5F7A;line-height:1.5;text-align:center">Estimates from typical client volumes, rounded down. Time at ₹100 to ₹500 an hour. Sales counted at half.</span>
+<span style="height:40px;margin:10px auto 0;width:240px;background:repeating-linear-gradient(90deg,#1C0A30 0 2px,transparent 2px 5px,#1C0A30 5px 6px,transparent 6px 9px,#1C0A30 9px 12px,transparent 12px 14px)"></span>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:14px;padding-top:12px">
+<div style="background:#D4880A;color:#1C0A30;border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;gap:4px">
+<span style="font-size:12px;font-weight:700;letter-spacing:.12em;color:#4A1080">PAYS FOR ITSELF IN</span>
+<span style="display:flex;align-items:baseline;gap:10px;margin-top:4px"><span style="font-size:60px;font-weight:800;letter-spacing:-.05em;line-height:1">&lt; 3</span><span style="font-size:24px;font-weight:800">months</span></span>
+<span style="font-size:14px;line-height:1.45;font-weight:500">On average, a system has paid for itself before the quarter is out.</span>
+</div>
+<div style="background:#4A1080;color:#FFFFFF;border-radius:20px;padding:18px 22px;display:flex;align-items:center;gap:16px">
+<span style="font-size:38px;font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap"><span style="opacity:.55;text-decoration:line-through">3 hrs</span> → 1 min</span>
+<span style="font-size:13px;opacity:.85;line-height:1.4">First reply to a new lead, even at 2 am</span>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<div style="background:#FFFFFF;border:1px solid #E9E3F1;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:11px;font-weight:700;letter-spacing:.1em;color:#A86A00">INSTAGRAM</span>
+<span style="font-size:36px;font-weight:800;letter-spacing:-.04em;line-height:1.05;color:#4A1080">3×</span>
+<span style="font-size:13px;color:#4A3D5C;line-height:1.4">more DMs from the same posts. Every comment gets a reply with the link.</span>
+</div>
+<div style="background:#FFFFFF;border:1px solid #E9E3F1;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:11px;font-weight:700;letter-spacing:.1em;color:#A86A00">WEBSITE</span>
+<span style="font-size:36px;font-weight:800;letter-spacing:-.04em;line-height:1.05;color:#4A1080">2×</span>
+<span style="font-size:13px;color:#4A3D5C;line-height:1.4">more likely to buy when a shopper chats with the assistant.</span>
+</div>
+</div>
+<div style="background:#1C0A30;color:#FFFFFF;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<span style="font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2">What would your numbers look like?</span>
+<span style="font-size:13.5px;color:#BBA8D4;line-height:1.5">Tell us your volumes. We’ll do the same math for you on the call.</span>
+<span style="align-self:flex-start;background:#D4880A;color:#1C0A30;font-weight:700;font-size:14px;padding:11px 18px;border-radius:999px">Book a call</span>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+
+constructor(p){ super(p); this.state = Object.assign({ num: true, k: 0 }, this.extra ? this.extra() : {}); this.t = setInterval(() => { if (this.state.num && this.state.k < 20) this.setState({ k: this.state.k + 1 }); }, 45); }
+tog(){ const s = this.state; return { isNum: s.num, isWork: !s.num,
+  wBg: s.num ? 'transparent' : '#1C0A30', wFg: s.num ? '#4A3D5C' : '#FFFFFF', nBg: s.num ? '#1C0A30' : 'transparent', nFg: s.num ? '#FFFFFF' : '#4A3D5C', nDot: s.num ? '#D4880A' : '#B9AECB',
+  toWork: () => this.setState({ num: false }), toNum: () => this.setState({ num: true, k: 0 }) }; }
+
+extra(){ return { on: [0, 4], num: false }; }
+renderVals(){ 
+const cnt = (k, n, dec) => { const v = n * Math.min(k, 20) / 20; return dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-IN'); };
+
+const s = this.state; const k = s.k;
+const L1 = [['Systems shipped', cnt(k, 16)], ['Industries', cnt(k, 8)], ['Running', '24 × 7']];
+const L2 = [['Hours of work saved', '~' + cnt(k, 630)], ['Customer conversations handled', cnt(k, 4000) + '+'], ['Bookings taken without a call', cnt(k, 850) + '+'], ['Products and parts tracked', cnt(k, 15000) + '+'], ['Sales saved from slipping away', '~₹' + cnt(k, 2.9, 1) + 'L'], ['First reply to a new lead', 'under 1 min'], ['Total value created', '~₹' + cnt(k, 4.7, 1) + 'L']];
+const mk = (L) => L.map((l) => ({ a: l[0], b: l[1] }));
+const T = [
+ ['Replying to WhatsApp enquiries', 'WhatsApp booking bot', 'Replies in hours → replies in seconds, day and night'],
+ ['Taking bookings on calls', 'Booking website', 'Calls to fix a slot → booked and paid online'],
+ ['Answering Instagram comments', 'Comment-to-DM bot', 'Every comment gets a DM with the product link'],
+ ['Following up with leads', 'Lead reply and calling agent', 'First reply in 3 hours → under 1 minute'],
+ ['Copying data from emails', 'Email-to-sheet automation', 'AI reads the email, the sheet fills itself'],
+ ['Checking competitor prices', 'Price tracker', 'Weekly manual checks → daily alerts on WhatsApp'],
+ ['Writing reports or blogs', 'Report and content generator', '40 minutes of writing → 2 minutes'],
+ ['Billing and stock', 'Camera billing app', 'Scan the item, the bill is ready'],
+ ['Visitors leaving my website', 'Website shopping assistant', 'Reads browsing in real time and nudges them to buy']
+];
+const on = s.on;
+const tasks = T.map((t, j) => { const sel = on.indexOf(j) >= 0; return { l: t[0], bg: sel ? '#4A1080' : '#FFFFFF', fg: sel ? '#FFFFFF' : '#4A3D5C', bd: sel ? '#4A1080' : '#E9E3F1', pick: () => this.setState({ on: sel ? on.filter((x) => x !== j) : on.concat([j]) }) }; });
+const fixes = on.map((j) => ({ s: T[j][1], ba: T[j][2] }));
+return Object.assign(this.tog(), { lines1: mk(L1), lines2: mk(L2), yr: cnt(k, 56), ty: (k < 20 ? (20 - k) * -8 : 0) + 'px',
+  tasks, fixes, hasFix: fixes.length > 0, noFix: fixes.length === 0, fixCount: fixes.length ? fixes.length + (fixes.length === 1 ? ' system' : ' systems') : '' });
+}
+}
+</script>
+</body>
+</html>
