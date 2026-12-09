@@ -20,6 +20,10 @@ html{scroll-behavior:smooth}
 </head>
 <body>
 <div id="app"><div class="loading">Loading…</div></div>
+<script>
+/* Paste your Calendly link here. Every "Book a call" button opens it. */
+window.CALENDLY_URL = 'https://calendly.com/teamgrapelabs/30min';
+</script>
 <script src="dc.js"></script>
 <script>
 (function () {
@@ -37,6 +41,17 @@ html{scroll-behavior:smooth}
   window.addEventListener('resize', fit);
   // Switch layout if the window crosses the breakpoint (e.g. rotating a tablet)
   if (!phone) window.matchMedia('(max-width: 820px)').addEventListener('change', function () { location.reload(); });
+  document.addEventListener('click', function (e) {
+    var el = e.target;
+    for (var i = 0; el && i < 4; i++, el = el.parentElement) {
+      var t = (el.textContent || '').trim();
+      if (/^Book a/.test(t) && t.length < 30) {
+        if (window.CALENDLY_URL) { e.preventDefault(); window.open(window.CALENDLY_URL, '_blank', 'noopener'); }
+        else { var c = document.getElementById('call'); if (c) { e.preventDefault(); c.scrollIntoView({ behavior: 'smooth' }); } }
+        return;
+      }
+    }
+  }, true);
   app.innerHTML = '';
   var host = document.createElement('div');
   app.appendChild(host);
